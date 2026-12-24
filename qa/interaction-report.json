@@ -1,7 +1,7 @@
 {
   "ok": true,
   "failures": 0,
-  "total": 88,
+  "total": 93,
   "results": [
     {
       "name": "320px sem rolagem horizontal",
@@ -389,6 +389,21 @@
       "detail": "[\"R$ 27,90\",\"R$ 27,90\",\"R$ 27,90\",\"R$ 27,90\"]"
     },
     {
+      "name": "Pixel: código base no <head> com ID 457010072156951",
+      "ok": true,
+      "detail": "{\"headHasPixel\":true,\"headHasNoscript\":true}"
+    },
+    {
+      "name": "Pixel: init + PageView disparados no carregamento",
+      "ok": true,
+      "detail": "[[\"init\",\"457010072156951\"],[\"track\",\"PageView\"]]"
+    },
+    {
+      "name": "Preview: código base presente e PageView disparado",
+      "ok": true,
+      "detail": "[[\"init\",\"457010072156951\"],[\"track\",\"PageView\"]]"
+    },
+    {
       "name": "Placeholder: CTAs apontam para #oferta",
       "ok": true,
       "detail": "[\"#oferta\",\"#oferta\",\"#oferta\",\"#oferta\",\"#oferta\"]"
@@ -396,7 +411,12 @@
     {
       "name": "Placeholder: clique exibe aviso e não navega",
       "ok": true,
-      "detail": "{\"visible\":true,\"text\":\"O link do checkout ainda não foi configurado. Edite o arquivo js/config.js e cole o link da Kiwify.\",\"url\":\"file:///C:/Users/TIAGO/Desktop/PRODUTO%20CANAL/SITE-SAINDO-DO-VERMELHO/index.html\"}"
+      "detail": "{\"visible\":true,\"text\":\"O link do checkout ainda não foi configurado. Edite o arquivo js/config.js e cole o link da Kiwify.\",\"url\":\"file:///C:/Users/TIAGO/Desktop/PRODUTO%20CANAL/SITE-SAINDO-DO-VERMELHO/index.html\",\"events\":[[\"init\",\"457010072156951\"],[\"track\",\"PageView\"]]}"
+    },
+    {
+      "name": "Placeholder: não dispara InitiateCheckout sem checkout real",
+      "ok": true,
+      "detail": "[[\"init\",\"457010072156951\"],[\"track\",\"PageView\"]]"
     },
     {
       "name": "Configurado: todos os CTAs usam a URL do config",
@@ -412,6 +432,11 @@
       "name": "Configurado: clique no CTA abre o checkout",
       "ok": true,
       "detail": "https://checkout.example.test/kiwify"
+    },
+    {
+      "name": "Pixel: InitiateCheckout disparado no clique do CTA",
+      "ok": true,
+      "detail": "[\"track\",\"InitiateCheckout\",{\"content_name\":\"Saindo do Vermelho com o Zeca\",\"content_category\":\"Kit digital\",\"content_type\":\"product\",\"value\":27.9,\"currency\":\"BRL\"}]"
     },
     {
       "name": "Mobile CTA oculto no topo",

@@ -6,6 +6,21 @@ const require = createRequire(import.meta.url);
 let pw; try { pw = require('playwright-core'); } catch { pw = require(path.resolve(siteRoot, '..', 'SAINDO-DO-VERMELHO', 'FONTES', 'node_modules', 'playwright-core')); }
 const { chromium } = pw;
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--allow-file-access-from-files'] });
+// Stub do fbq para os testes: evita chamadas reais à Meta e registra os eventos disparados.
+const fbqStub = () => {
+  window.__fbqEvents = [];
+  window.fbq = function () {
+    var args = Array.prototype.slice.call(arguments);
+    window.__fbqEvents.push(args);
+    try { console.log('__FBQ__' + JSON.stringify(args)); } catch (e) {}
+  };
+};
+const __origNewPage = browser.newPage.bind(browser);
+browser.newPage = async function (options) {
+  const page = await __origNewPage(options);
+  await page.addInitScript(fbqStub);
+  return page;
+};
 const url = pathToFileURL(path.join(siteRoot, 'index.html')).href;
 const results = []; let failures = 0;
 function check(name, cond, detail='') { results.push({ name, ok: !!cond, detail: String(detail) }); if (!cond) { failures++; console.log('  FAIL:', name, detail); } }
@@ -79,10 +94,24 @@ console.log('\n[2b] Configuração real do checkout (js/config.js)');
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(300);
-  const cfg = await page.evaluate(() => ({ url: window.LP_CONFIG && window.LP_CONFIG.CHECKOUT_URL, price: window.LP_CONFIG && window.LP_CONFIG.PRICE_LABEL, hrefs: Array.from(document.querySelectorAll('[data-checkout]')).map(a => a.getAttribute('href')), prices: Array.from(document.querySelectorAll('[data-price]')).map(el => el.textContent.trim()) }));
+  const cfg = await page.evaluate(() => ({ url: window.LP_CONFIG && window.LP_CONFIG.CHECKOUT_URL, price: window.LP_CONFIG && window.LP_CONFIG.PRICE_LABEL, hrefs: Array.from(document.querySelectorAll('[data-checkout]')).map(a => a.getAttribute('href')), prices: Array.from(document.querySelectorAll('[data-price]')).map(el => el.textContent.trim()), fbqEvents: window.__fbqEvents || [], headHasPixel: document.head.innerHTML.indexOf("fbq('init', '457010072156951')") !== -1, headHasNoscript: document.head.innerHTML.indexOf('facebook.com/tr?id=457010072156951&ev=PageView&noscript=1') !== -1 }));
   check('Config real: CHECKOUT_URL é uma URL https da Kiwify', /^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9_-]+$/.test(String(cfg.url || '')), cfg.url);
   check('Config real: os 5 CTAs usam o link configurado', cfg.hrefs.length === 5 && cfg.hrefs.every(h => h === cfg.url), JSON.stringify(cfg.hrefs));
   check('Config real: preço exibido é R$ 27,90 em todos os pontos', cfg.price === 'R$ 27,90' && cfg.prices.length >= 4 && cfg.prices.every(p => p === 'R$ 27,90'), JSON.stringify(cfg.prices));
+  const pv = cfg.fbqEvents.find(e => e[0] === 'track' && e[1] === 'PageView');
+  const init = cfg.fbqEvents.find(e => e[0] === 'init' && e[1] === '457010072156951');
+  check('Pixel: código base no <head> com ID 457010072156951', cfg.headHasPixel && cfg.headHasNoscript, JSON.stringify({ headHasPixel: cfg.headHasPixel, headHasNoscript: cfg.headHasNoscript }));
+  check('Pixel: init + PageView disparados no carregamento', !!init && !!pv, JSON.stringify(cfg.fbqEvents));
+  await page.close();
+  }
+
+// ---------- 2c) Pixel também na página de prévia ----------
+console.log('\n[2c] Pixel na página de prévia (preview/index.html)');
+{
+  const page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
+  await page.goto(pathToFileURL(path.join(siteRoot, 'preview', 'index.html')).href, { waitUntil: 'load' }); await page.waitForTimeout(250);
+  const pv = await page.evaluate(() => ({ events: window.__fbqEvents || [], headHasPixel: document.head.innerHTML.indexOf("fbq('init', '457010072156951')") !== -1 }));
+  check('Preview: código base presente e PageView disparado', pv.headHasPixel && pv.events.some(e => e[0] === 'track' && e[1] === 'PageView'), JSON.stringify(pv.events));
   await page.close();
 }
 
@@ -105,8 +134,9 @@ console.log('\n[3] Checkout em modo de prévia (sem link configurado)');
   const hrefs = await page.evaluate(() => Array.from(document.querySelectorAll('[data-checkout]')).map(a => a.getAttribute('href')));
   check('Placeholder: CTAs apontam para #oferta', hrefs.every(h => h === '#oferta'), JSON.stringify(hrefs));
   await page.locator('.hero-actions [data-checkout]').click(); await page.waitForTimeout(350);
-  const toast = await page.evaluate(() => ({ visible: document.getElementById('toast').classList.contains('is-visible'), text: document.getElementById('toast').textContent, url: location.href }));
+  const toast = await page.evaluate(() => ({ visible: document.getElementById('toast').classList.contains('is-visible'), text: document.getElementById('toast').textContent, url: location.href, events: window.__fbqEvents || [] }));
   check('Placeholder: clique exibe aviso e não navega', toast.visible && /checkout/i.test(toast.text) && toast.url === before, JSON.stringify(toast));
+  check('Placeholder: não dispara InitiateCheckout sem checkout real', !toast.events.some(e => e[0] === 'track' && e[1] === 'InitiateCheckout'), JSON.stringify(toast.events));
   await page.close();
 }
 
@@ -114,6 +144,8 @@ console.log('\n[3] Checkout em modo de prévia (sem link configurado)');
 console.log('\n[4] Checkout configurado (URL de teste interceptada)');
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const fbqLog = [];
+  page.on('console', m => { const t = m.text(); if (t.indexOf('__FBQ__') === 0) { try { fbqLog.push(JSON.parse(t.slice(7))); } catch (e) {} } });
   await page.addInitScript(() => {
     Object.defineProperty(window, 'LP_CONFIG', {
       configurable: true,
@@ -133,6 +165,8 @@ console.log('\n[4] Checkout configurado (URL de teste interceptada)');
   await page.waitForLoadState('domcontentloaded').catch(() => {});
   await page.waitForTimeout(400);
   check('Configurado: clique no CTA abre o checkout', page.url() === 'https://checkout.example.test/kiwify', page.url());
+  const ic = fbqLog.find(e => e[0] === 'track' && e[1] === 'InitiateCheckout');
+  check('Pixel: InitiateCheckout disparado no clique do CTA', !!ic && ic[2] && ic[2].value === 27.9 && ic[2].currency === 'BRL' && ic[2].content_name === 'Saindo do Vermelho com o Zeca', JSON.stringify(ic || fbqLog));
   await page.close();
 }
 

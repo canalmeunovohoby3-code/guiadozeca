@@ -37,6 +37,24 @@
     });
   }
 
+  function getPriceValue() {
+    var raw = String((window.LP_CONFIG && window.LP_CONFIG.PRICE_LABEL) || 'R$ 27,90').replace(/[^\d,.]/g, '');
+    if (raw.indexOf(',') !== -1) raw = raw.replace(/\./g, '').replace(',', '.');
+    var value = parseFloat(raw);
+    return isFinite(value) ? value : 27.9;
+  }
+
+  function trackInitiateCheckout() {
+    if (typeof window.fbq !== 'function') return;
+    window.fbq('track', 'InitiateCheckout', {
+      content_name: 'Saindo do Vermelho com o Zeca',
+      content_category: 'Kit digital',
+      content_type: 'product',
+      value: getPriceValue(),
+      currency: 'BRL'
+    });
+  }
+
   function setupCheckoutLinks() {
     var url = getCheckoutUrl();
     var placeholder = isPlaceholder(url);
@@ -59,6 +77,8 @@
           showToast('O link do checkout ainda não foi configurado. Edite o arquivo js/config.js e cole o link da Kiwify.');
           return;
         }
+        // Meta Pixel: dispara InitiateCheckout somente quando o clique leva ao checkout real.
+        trackInitiateCheckout();
         // Se a configuração mudou depois do carregamento, garante o destino correto.
         if (link.getAttribute('href') !== current) {
           event.preventDefault();

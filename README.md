@@ -2,7 +2,7 @@
 
 Página de vendas estática, responsiva e sem dependências de framework, criada dentro do projeto **PRODUTO CANAL** como uma pasta separada. Ela reaproveita a identidade visual, o Zeca, a capa e os materiais gráficos já produzidos no kit.
 
-> **Status:** checkout configurado para **https://pay.kiwify.com.br/gn9k50E**. Os arquivos estão no repositório GitHub `canalmeunovohoby3-code/guiadozeca` (branch `main`); a hospedagem da página ainda não foi ativada.
+> **Status:** publicado em **https://guiadozeca.vercel.app**, checkout configurado para **https://pay.kiwify.com.br/gn9k50E** e Meta Pixel **457010072156951** instalado (PageView no carregamento + InitiateCheckout no clique dos botões de compra). Repositório: `canalmeunovohoby3-code/guiadozeca` (branch `main`).
 
 ---
 
@@ -51,6 +51,17 @@ Se `CHECKOUT_URL` ficar vazio, inválido ou com o texto `COLOQUE_AQUI_O_LINK_DO_
 5. Barra fixa mobile — “Quero meu kit” (aparece ao rolar; some na oferta, no CTA final e no rodapé)
 
 Todos usam o mesmo `CHECKOUT_URL`. Não há formulário, cadastro, login ou etapa intermediária.
+
+---
+
+## 2.1 Pixel da Meta
+
+- **Pixel ID:** `457010072156951`.
+- **Código base:** colado no `<head>` de **todas as páginas HTML** do site (`index.html` e `preview/index.html`), com `fbq('init', '457010072156951')` e `fbq('track', 'PageView')` no carregamento, além do fallback `<noscript>`.
+- **InitiateCheckout:** disparado em `js/main.js` no clique de qualquer botão com `data-checkout` (os 5 CTAs de compra), somente quando o checkout real está configurado. Envia `content_name: "Saindo do Vermelho com o Zeca"`, `content_category: "Kit digital"`, `content_type: "product"`, `value` (derivado de `PRICE_LABEL`, atualmente `27.9`) e `currency: "BRL"`.
+- **Purchase e demais eventos de checkout:** devem ser configurados pela integração do Pixel/API de Conversões na Kiwify, no checkout `pay.kiwify.com.br`. A página de vendas não dispara `Purchase` (a compra acontece fora dela).
+- **Importante:** com o checkout em placeholder, o `InitiateCheckout` não é disparado (não houve intenção real de compra). O layout, os textos e o preço não foram alterados pela instalação.
+- **Como conferir:** abra a página publicada com o Meta Pixel Helper (ou Gerenciador de Eventos > Testar eventos) e verifique `PageView` ao carregar e `InitiateCheckout` ao clicar em um botão de compra.
 
 ---
 
@@ -128,15 +139,16 @@ Scripts em `qa/` (usam o Chrome instalado e `playwright-core`). No projeto origi
 
 ```powershell
 npm install
-node qa/interaction-test.mjs   # 88 verificações automatizadas
+node qa/interaction-test.mjs   # 93 verificações automatizadas
 node qa/capture.mjs            # screenshots e relatório visual (desktop, laptop, tablet, mobile, 320px)
 node qa/sections.mjs           # capturas por seção em desktop e mobile
 ```
 
 Resultados da última execução:
 
-- **88/88 testes aprovados** (`qa/interaction-report.json`):
+- **93/93 testes aprovados** (`qa/interaction-report.json`):
   - Config real: `CHECKOUT_URL` é uma URL https da Kiwify, os 5 CTAs usam esse link e o preço aparece como R$ 27,90 em todos os pontos.
+  - Pixel: código base no `<head>` com o ID 457010072156951, `init` + `PageView` no carregamento (na página e na prévia), `InitiateCheckout` no clique do CTA (com valor 27.9 e moeda BRL) e nenhum disparo quando o checkout está em placeholder. Nos testes, o `fbq` é substituído por um stub para não enviar eventos reais à Meta.
   - 12 larguras sem rolagem horizontal; header, CTA e palco do hero dentro da tela em todas; imagens visíveis carregadas.
   - FAQ: 8 perguntas, abertura/fechamento, fecha as demais, funciona com Enter; ARIA consistente.
   - Links internos com destino válido; 5 CTAs de checkout.
@@ -164,7 +176,7 @@ Resultados da última execução:
 ## 9. Limitações e observações
 
 - A página não processa pagamentos: apenas direciona ao checkout da Kiwify.
-- Não há rastreamento, pixel, cookie ou formulário por padrão. Se forem adicionados pixels, fazer isso no gerenciador da Kiwify ou em um trecho próprio, com aviso de privacidade correspondente.
+- O único rastreador instalado é o Meta Pixel 457010072156951 (PageView e InitiateCheckout). Não há cookies próprios, formulários ou outros pixels no código. Eventos de compra (Purchase) devem ser configurados na integração da Kiwify; se outros pixels forem adicionados, incluir o aviso de privacidade correspondente.
 - O visual usa retratos e cenas do Zeca já existentes; nenhuma ilustração foi redesenhada ou alterada.
 - O FAQ menciona Adobe Acrobat Reader e Xodo apenas como exemplos de leitores compatíveis com formulários; o material não afirma que todos os aplicativos móveis salvam os campos — pelo contrário, orienta imprimir ou usar as linhas manuais quando necessário.
 - O checkout já está configurado para `https://pay.kiwify.com.br/gn9k50E`. Se o link for alterado para o placeholder, os botões passam a exibir o aviso em vez de navegar (comportamento coberto pelos testes).
