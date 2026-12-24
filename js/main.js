@@ -116,6 +116,51 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   }
 
+  /* ---------- Contador público de visitas (GoatCounter) ---------- */
+  function setupVisitCounter() {
+    var counter = document.getElementById('visitCounter');
+    var countEl = document.getElementById('visitCount');
+    var labelEl = document.getElementById('visitLabel');
+    if (!counter || !countEl || typeof window.fetch !== 'function') return;
+
+    var COUNTER_URL = 'https://juroqueaprendi.goatcounter.com/counter/TOTAL.json';
+
+    function showCount(data) {
+      if (!data || data.count === undefined || data.count === null) return;
+      var raw = String(data.count).trim();
+      if (!/^[\d\s.,\u00A0\u202F\u2009]+$/.test(raw)) return;
+      var digits = raw.replace(/\D/g, '');
+      if (!digits) return;
+      var value = parseInt(digits, 10);
+      if (!isFinite(value) || value < 0) return;
+      countEl.textContent = raw;
+      if (labelEl) labelEl.textContent = value === 1 ? 'visita' : 'visitas';
+      counter.hidden = false;
+    }
+
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = window.setTimeout(function () { if (controller) controller.abort(); }, 8000);
+
+    window.fetch(COUNTER_URL, {
+      method: 'GET',
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(showCount)
+      .catch(function () {
+        counter.hidden = true;
+      })
+      .then(function () {
+        window.clearTimeout(timer);
+      });
+  }
+
   /* ---------- Animações de entrada ---------- */
   function setupReveal() {
     var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
@@ -218,6 +263,7 @@
     setupCheckoutLinks();
     setupHeader();
     setupYear();
+    setupVisitCounter();
     setupReveal();
     setupFaq();
     setupMobileCta();

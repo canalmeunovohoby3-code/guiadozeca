@@ -680,6 +680,14 @@ h2 {
 .footer-legal { display: flex; flex-direction: column; gap: 12px; padding-top: 22px; }
 .footer-legal p { max-width: 980px; font-size: 11.5px; line-height: 1.62; color: rgba(255, 248, 236, 0.5); }
 .footer-legal .footer-copy { font-weight: 600; color: rgba(255, 248, 236, 0.6); }
+.footer-visits {
+  display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; margin: 0;
+  font-size: 11.5px; line-height: 1.4; font-weight: 600; letter-spacing: 0.01em;
+  color: rgba(255, 248, 236, 0.52);
+}
+.footer-visits[hidden] { display: none; }
+.footer-visits svg { flex-shrink: 0; width: 15px; height: 15px; opacity: 0.75; }
+.footer-visits strong { font-weight: 750; color: rgba(255, 248, 236, 0.76); font-variant-numeric: tabular-nums; }
 
 /* ---------- CTA fixo mobile ---------- */
 .mobile-cta { display: none; }

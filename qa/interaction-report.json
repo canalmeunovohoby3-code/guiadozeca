@@ -1,7 +1,7 @@
 {
   "ok": true,
   "failures": 0,
-  "total": 93,
+  "total": 100,
   "results": [
     {
       "name": "320px sem rolagem horizontal",
@@ -402,6 +402,41 @@
       "name": "Preview: código base presente e PageView disparado",
       "ok": true,
       "detail": "[[\"init\",\"457010072156951\"],[\"track\",\"PageView\"]]"
+    },
+    {
+      "name": "GoatCounter: script global exato no <head>",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"text\":\"1.234 visitas\",\"count\":\"1.234\",\"label\":\"visitas\",\"display\":\"flex\",\"scriptSrc\":\"//gc.zgo.at/count.js\",\"scriptData\":\"https://juroqueaprendi.goatcounter.com/count\",\"scriptAsync\":true,\"hasEyeSvg\":true,\"footer\":true}"
+    },
+    {
+      "name": "GoatCounter: contador aparece no rodapé com número real do endpoint",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"text\":\"1.234 visitas\",\"count\":\"1.234\",\"label\":\"visitas\",\"display\":\"flex\",\"scriptSrc\":\"//gc.zgo.at/count.js\",\"scriptData\":\"https://juroqueaprendi.goatcounter.com/count\",\"scriptAsync\":true,\"hasEyeSvg\":true,\"footer\":true}"
+    },
+    {
+      "name": "GoatCounter: ícone de olho presente no contador",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"text\":\"1.234 visitas\",\"count\":\"1.234\",\"label\":\"visitas\",\"display\":\"flex\",\"scriptSrc\":\"//gc.zgo.at/count.js\",\"scriptData\":\"https://juroqueaprendi.goatcounter.com/count\",\"scriptAsync\":true,\"hasEyeSvg\":true,\"footer\":true}"
+    },
+    {
+      "name": "GoatCounter: singular “1 visita”",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"text\":\"1 visita\"}"
+    },
+    {
+      "name": "GoatCounter: resposta inválida mantém contador oculto",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"display\":\"none\"}"
+    },
+    {
+      "name": "GoatCounter: resposta sem “count” mantém contador oculto",
+      "ok": true,
+      "detail": "{\"hidden\":true}"
+    },
+    {
+      "name": "GoatCounter: erro HTTP mantém contador oculto",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"display\":\"none\"}"
     },
     {
       "name": "Placeholder: CTAs apontam para #oferta",

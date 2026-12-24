@@ -2,7 +2,7 @@
 
 Página de vendas estática, responsiva e sem dependências de framework, criada dentro do projeto **PRODUTO CANAL** como uma pasta separada. Ela reaproveita a identidade visual, o Zeca, a capa e os materiais gráficos já produzidos no kit.
 
-> **Status:** publicado em **https://guiadozeca.vercel.app**, checkout configurado para **https://pay.kiwify.com.br/gn9k50E** e Meta Pixel **457010072156951** instalado (PageView no carregamento + InitiateCheckout no clique dos botões de compra). Repositório: `canalmeunovohoby3-code/guiadozeca` (branch `main`).
+> **Status:** publicado em **https://guiadozeca.vercel.app**, checkout configurado para **https://pay.kiwify.com.br/gn9k50E**, Meta Pixel **457010072156951** instalado (PageView + InitiateCheckout) e GoatCounter integrado no `<head>` da página de vendas. O total de visitas no rodapé aparece somente quando o contador público do GoatCounter retorna um número válido. Repositório: `canalmeunovohoby3-code/guiadozeca` (branch `main`).
 
 ---
 
@@ -62,6 +62,23 @@ Todos usam o mesmo `CHECKOUT_URL`. Não há formulário, cadastro, login ou etap
 - **Purchase e demais eventos de checkout:** devem ser configurados pela integração do Pixel/API de Conversões na Kiwify, no checkout `pay.kiwify.com.br`. A página de vendas não dispara `Purchase` (a compra acontece fora dela).
 - **Importante:** com o checkout em placeholder, o `InitiateCheckout` não é disparado (não houve intenção real de compra). O layout, os textos e o preço não foram alterados pela instalação.
 - **Como conferir:** abra a página publicada com o Meta Pixel Helper (ou Gerenciador de Eventos > Testar eventos) e verifique `PageView` ao carregar e `InitiateCheckout` ao clicar em um botão de compra.
+
+---
+
+## 2.2 Contador de visitas (GoatCounter)
+
+- **Script global:** o código exato solicitado foi colado no `<head>` de `index.html`:
+
+  ```html
+  <script data-goatcounter="https://juroqueaprendi.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  ```
+
+  O `preview/index.html` foi deixado sem o GoatCounter de propósito, para que visitas internas de aprovação não entrem na contagem da página de vendas.
+- **Contador no rodapé:** `js/main.js` (`setupVisitCounter`) consulta `https://juroqueaprendi.goatcounter.com/counter/TOTAL.json` (total do site no GoatCounter) e só exibe o bloco `#visitCounter` quando a resposta é HTTP 200 com um `count` numérico válido. Em erro de rede, CORS, HTTP (ex.: 403) ou resposta inválida, o bloco permanece oculto — nenhum número é inventado ou simulado.
+- **Visual:** texto pequeno em `css/styles.css` (`.footer-visits`), com ícone de olho em SVG, alinhado ao rodapé existente e oculto por padrão (`hidden`).
+- **Filtros de bots:** a contagem é feita exclusivamente pelo `count.js` oficial do GoatCounter, que aplica os filtros de bots do próprio serviço no servidor. Não há contagem própria no código.
+- **Pré-requisito para o número aparecer:** no painel do GoatCounter (site `juroqueaprendi`), ativar **Settings → Visitor counter → “Allow adding visitor counts on your website”**. Sem isso, o endpoint público responde **403** e o contador permanece oculto (comportamento correto e testado). O endpoint é cacheado pelo GoatCounter por até ~4 horas, então o número pode demorar a atualizar.
 
 ---
 
@@ -139,16 +156,17 @@ Scripts em `qa/` (usam o Chrome instalado e `playwright-core`). No projeto origi
 
 ```powershell
 npm install
-node qa/interaction-test.mjs   # 93 verificações automatizadas
+node qa/interaction-test.mjs   # 100 verificações automatizadas
 node qa/capture.mjs            # screenshots e relatório visual (desktop, laptop, tablet, mobile, 320px)
 node qa/sections.mjs           # capturas por seção em desktop e mobile
 ```
 
 Resultados da última execução:
 
-- **93/93 testes aprovados** (`qa/interaction-report.json`):
+- **100/100 testes aprovados** (`qa/interaction-report.json`):
   - Config real: `CHECKOUT_URL` é uma URL https da Kiwify, os 5 CTAs usam esse link e o preço aparece como R$ 27,90 em todos os pontos.
   - Pixel: código base no `<head>` com o ID 457010072156951, `init` + `PageView` no carregamento (na página e na prévia), `InitiateCheckout` no clique do CTA (com valor 27.9 e moeda BRL) e nenhum disparo quando o checkout está em placeholder. Nos testes, o `fbq` é substituído por um stub para não enviar eventos reais à Meta.
+  - GoatCounter: script exato no `<head>`, contador visível no rodapé com o número retornado pelo endpoint simulado (`1.234 visitas`, ícone de olho), singular “1 visita” e oculto em resposta inválida, campo ausente ou HTTP 403. Nos testes, o `count.js` e o endpoint são simulados para não gerar visitas reais.
   - 12 larguras sem rolagem horizontal; header, CTA e palco do hero dentro da tela em todas; imagens visíveis carregadas.
   - FAQ: 8 perguntas, abertura/fechamento, fecha as demais, funciona com Enter; ARIA consistente.
   - Links internos com destino válido; 5 CTAs de checkout.
@@ -176,7 +194,7 @@ Resultados da última execução:
 ## 9. Limitações e observações
 
 - A página não processa pagamentos: apenas direciona ao checkout da Kiwify.
-- O único rastreador instalado é o Meta Pixel 457010072156951 (PageView e InitiateCheckout). Não há cookies próprios, formulários ou outros pixels no código. Eventos de compra (Purchase) devem ser configurados na integração da Kiwify; se outros pixels forem adicionados, incluir o aviso de privacidade correspondente.
+- Rastreadores instalados: Meta Pixel 457010072156951 (PageView e InitiateCheckout) e GoatCounter (contagem de visitas da página de vendas). Não há cookies próprios, formulários ou outros pixels no código. Eventos de compra (Purchase) devem ser configurados na integração da Kiwify; se outros pixels forem adicionados, incluir o aviso de privacidade correspondente.
 - O visual usa retratos e cenas do Zeca já existentes; nenhuma ilustração foi redesenhada ou alterada.
 - O FAQ menciona Adobe Acrobat Reader e Xodo apenas como exemplos de leitores compatíveis com formulários; o material não afirma que todos os aplicativos móveis salvam os campos — pelo contrário, orienta imprimir ou usar as linhas manuais quando necessário.
 - O checkout já está configurado para `https://pay.kiwify.com.br/gn9k50E`. Se o link for alterado para o placeholder, os botões passam a exibir o aviso em vez de navegar (comportamento coberto pelos testes).

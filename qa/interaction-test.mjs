@@ -19,6 +19,9 @@ const __origNewPage = browser.newPage.bind(browser);
 browser.newPage = async function (options) {
   const page = await __origNewPage(options);
   await page.addInitScript(fbqStub);
+  // GoatCounter simulado nos testes (sem chamadas reais): count.js vazio e TOTAL.json válido.
+  await page.route(/gc\.zgo\.at\/count\.js/, route => route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
+  await page.route('https://juroqueaprendi.goatcounter.com/counter/**', route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"count":"1.234"}' }));
   return page;
 };
 const url = pathToFileURL(path.join(siteRoot, 'index.html')).href;
@@ -113,6 +116,67 @@ console.log('\n[2c] Pixel na página de prévia (preview/index.html)');
   const pv = await page.evaluate(() => ({ events: window.__fbqEvents || [], headHasPixel: document.head.innerHTML.indexOf("fbq('init', '457010072156951')") !== -1 }));
   check('Preview: código base presente e PageView disparado', pv.headHasPixel && pv.events.some(e => e[0] === 'track' && e[1] === 'PageView'), JSON.stringify(pv.events));
   await page.close();
+}
+
+// ---------- 2d) Contador público de visitas (GoatCounter) ----------
+console.log('\n[2d] Contador de visitas GoatCounter (simulado)');
+{
+  // Caso válido (mock padrão: 1.234)
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(500);
+  const valid = await page.evaluate(() => {
+    const counter = document.getElementById('visitCounter');
+    const script = document.querySelector('script[data-goatcounter]');
+    const svg = counter ? counter.querySelector('svg') : null;
+    return {
+      hidden: counter ? counter.hidden : null,
+      text: counter ? counter.textContent.trim().replace(/\s+/g, ' ') : null,
+      count: document.getElementById('visitCount') ? document.getElementById('visitCount').textContent : null,
+      label: document.getElementById('visitLabel') ? document.getElementById('visitLabel').textContent : null,
+      display: counter ? getComputedStyle(counter).display : null,
+      scriptSrc: script ? script.getAttribute('src') : null,
+      scriptData: script ? script.getAttribute('data-goatcounter') : null,
+      scriptAsync: script ? script.hasAttribute('async') : null,
+      hasEyeSvg: !!(svg && svg.querySelector('path') && svg.querySelector('circle')),
+      footer: !!(counter && counter.closest('footer'))
+    };
+  });
+  check('GoatCounter: script global exato no <head>', valid.scriptSrc === '//gc.zgo.at/count.js' && valid.scriptData === 'https://juroqueaprendi.goatcounter.com/count' && valid.scriptAsync, JSON.stringify(valid));
+  check('GoatCounter: contador aparece no rodapé com número real do endpoint', valid.hidden === false && valid.count === '1.234' && valid.label === 'visitas' && valid.display !== 'none' && valid.footer && /1\.234 visitas/.test(valid.text), JSON.stringify(valid));
+  check('GoatCounter: ícone de olho presente no contador', valid.hasEyeSvg, JSON.stringify(valid));
+  await page.close();
+
+  // Singular
+  const p1 = await browser.newPage({ viewport: { width: 1000, height: 800 } });
+  await p1.route('https://juroqueaprendi.goatcounter.com/counter/**', route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"count":"1"}' }));
+  await p1.goto(url, { waitUntil: 'load' }); await p1.waitForTimeout(500);
+  const one = await p1.evaluate(() => ({ hidden: document.getElementById('visitCounter').hidden, text: document.getElementById('visitCounter').textContent.trim().replace(/\s+/g, ' ') }));
+  check('GoatCounter: singular “1 visita”', one.hidden === false && one.text === '1 visita', JSON.stringify(one));
+  await p1.close();
+
+  // Resposta inválida: não pode mostrar número fictício
+  const p2 = await browser.newPage({ viewport: { width: 1000, height: 800 } });
+  await p2.route('https://juroqueaprendi.goatcounter.com/counter/**', route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"count":"abc"}' }));
+  await p2.goto(url, { waitUntil: 'load' }); await p2.waitForTimeout(500);
+  const invalid = await p2.evaluate(() => ({ hidden: document.getElementById('visitCounter').hidden, display: getComputedStyle(document.getElementById('visitCounter')).display }));
+  check('GoatCounter: resposta inválida mantém contador oculto', invalid.hidden === true && invalid.display === 'none', JSON.stringify(invalid));
+  await p2.close();
+
+  // Campo ausente
+  const p3 = await browser.newPage({ viewport: { width: 1000, height: 800 } });
+  await p3.route('https://juroqueaprendi.goatcounter.com/counter/**', route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{}' }));
+  await p3.goto(url, { waitUntil: 'load' }); await p3.waitForTimeout(500);
+  const missing = await p3.evaluate(() => ({ hidden: document.getElementById('visitCounter').hidden }));
+  check('GoatCounter: resposta sem “count” mantém contador oculto', missing.hidden === true, JSON.stringify(missing));
+  await p3.close();
+
+  // Erro HTTP 403 (como acontece enquanto o contador público não está habilitado)
+  const p4 = await browser.newPage({ viewport: { width: 1000, height: 800 } });
+  await p4.route('https://juroqueaprendi.goatcounter.com/counter/**', route => route.fulfill({ status: 403, contentType: 'text/plain', headers: { 'Access-Control-Allow-Origin': '*' }, body: 'Forbidden' }));
+  await p4.goto(url, { waitUntil: 'load' }); await p4.waitForTimeout(500);
+  const forb = await p4.evaluate(() => ({ hidden: document.getElementById('visitCounter').hidden, display: getComputedStyle(document.getElementById('visitCounter')).display }));
+  check('GoatCounter: erro HTTP mantém contador oculto', forb.hidden === true && forb.display === 'none', JSON.stringify(forb));
+  await p4.close();
 }
 
 // ---------- 3) Checkout não configurado (placeholder) ----------
