@@ -1,7 +1,7 @@
 {
   "ok": true,
   "failures": 0,
-  "total": 85,
+  "total": 88,
   "results": [
     {
       "name": "320px sem rolagem horizontal",
@@ -372,6 +372,21 @@
       "name": "Sem erros de JS/console",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "Config real: CHECKOUT_URL é uma URL https da Kiwify",
+      "ok": true,
+      "detail": "https://pay.kiwify.com.br/gn9k50E"
+    },
+    {
+      "name": "Config real: os 5 CTAs usam o link configurado",
+      "ok": true,
+      "detail": "[\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\"]"
+    },
+    {
+      "name": "Config real: preço exibido é R$ 27,90 em todos os pontos",
+      "ok": true,
+      "detail": "[\"R$ 27,90\",\"R$ 27,90\",\"R$ 27,90\",\"R$ 27,90\"]"
     },
     {
       "name": "Placeholder: CTAs apontam para #oferta",

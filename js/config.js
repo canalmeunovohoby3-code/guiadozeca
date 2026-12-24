@@ -18,7 +18,7 @@
 ============================================================ */
 
 window.LP_CONFIG = {
-  CHECKOUT_URL: "COLOQUE_AQUI_O_LINK_DO_CHECKOUT_KIWIFY",
+  CHECKOUT_URL: "https://pay.kiwify.com.br/gn9k50E",
   PRICE_LABEL: "R$ 27,90",
   OPEN_IN_NEW_TAB: false
 };

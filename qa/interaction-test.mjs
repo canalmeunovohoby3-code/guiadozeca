@@ -30,7 +30,7 @@ for (const width of [320, 360, 390, 414, 480, 768, 820, 900, 1024, 1280, 1440, 1
   check(`${width}px header sem sobreposição`, info.brandRight <= info.hdrLeft + 1, `brandRight=${info.brandRight} ctaLeft=${info.hdrLeft}`);
   check(`${width}px palco do hero dentro da tela`, info.stageLeft >= -1 && info.stageRight <= width + 1, JSON.stringify(info));
   // rola para carregar lazy images
-  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += Math.round(innerHeight * 0.6)) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 90)); } await new Promise(r => setTimeout(r, 700)); const imgs = Array.from(document.images).filter(i => i.offsetWidth > 0 || i.offsetHeight > 0); await Promise.all(imgs.map(i => new Promise(resolve => { if (i.complete && i.naturalWidth > 0) return resolve(); const done = () => resolve(); i.addEventListener('load', done, { once: true }); i.addEventListener('error', done, { once: true }); setTimeout(done, 2500); }))); await new Promise(r => setTimeout(r, 250)); });
+  await page.evaluate(async () => { document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; }); for (let y = 0; y < document.body.scrollHeight; y += Math.round(innerHeight * 0.6)) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } const imgs = Array.from(document.images).filter(i => i.offsetWidth > 0 || i.offsetHeight > 0); await Promise.all(imgs.map(i => new Promise(resolve => { if (i.complete && i.naturalWidth > 0) return resolve(); const done = () => { if (i.decode) { i.decode().catch(() => {}).then(resolve); } else { resolve(); } }; i.addEventListener('load', done, { once: true }); i.addEventListener('error', resolve, { once: true }); setTimeout(resolve, 4000); }))); await new Promise(r => setTimeout(r, 250)); });
   const imgs = await page.evaluate(() => Array.from(document.images).filter(i => i.offsetWidth > 0 || i.offsetHeight > 0).map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
   check(`${width}px imagens visíveis carregadas`, imgs.every(i => i.ok), imgs.filter(i => !i.ok).map(i => i.src).join(', '));
   if (width <= 480) {
@@ -59,10 +59,12 @@ console.log('\n[2] FAQ, links internos e navegação');
   await page.locator('.faq-q').nth(3).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500);
   check('FAQ: funciona com teclado (Enter)', await page.locator('.faq-item').nth(3).evaluate(it => it.classList.contains('is-open') && it.querySelector('.faq-q').getAttribute('aria-expanded') === 'true'));
   // links internos
-  const anchors = await page.evaluate(() => Array.from(document.querySelectorAll('a[href^="#"]')).map(a => ({ href: a.getAttribute('href'), target: a.getAttribute('href') === '#' ? null : !!document.querySelector(a.getAttribute('href')), checkout: a.hasAttribute('data-checkout') })));
-  const internal = anchors.filter(a => !a.checkout);
-  check('Todos os links internos têm destino', internal.every(a => a.target), JSON.stringify(internal.filter(a => !a.target)));
-  check('Existem 5 CTAs de checkout', anchors.filter(a => a.checkout).length === 5, anchors.filter(a => a.checkout).length);
+  const anchors = await page.evaluate(() => ({
+    internal: Array.from(document.querySelectorAll('a[href^="#"]')).filter(a => !a.hasAttribute('data-checkout')).map(a => ({ href: a.getAttribute('href'), target: !!document.querySelector(a.getAttribute('href')) })),
+    checkoutCount: document.querySelectorAll('[data-checkout]').length
+  }));
+  check('Todos os links internos têm destino', anchors.internal.every(a => a.target), JSON.stringify(anchors.internal.filter(a => !a.target)));
+  check('Existem 5 CTAs de checkout', anchors.checkoutCount === 5, anchors.checkoutCount);
   // navegação suave
   await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(200);
   await page.locator('.nav a[href="#kit"]').click(); await page.waitForTimeout(1500);
@@ -72,10 +74,32 @@ console.log('\n[2] FAQ, links internos e navegação');
   await page.close();
 }
 
+// ---------- 2b) Configuração real do checkout ----------
+console.log('\n[2b] Configuração real do checkout (js/config.js)');
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(300);
+  const cfg = await page.evaluate(() => ({ url: window.LP_CONFIG && window.LP_CONFIG.CHECKOUT_URL, price: window.LP_CONFIG && window.LP_CONFIG.PRICE_LABEL, hrefs: Array.from(document.querySelectorAll('[data-checkout]')).map(a => a.getAttribute('href')), prices: Array.from(document.querySelectorAll('[data-price]')).map(el => el.textContent.trim()) }));
+  check('Config real: CHECKOUT_URL é uma URL https da Kiwify', /^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9_-]+$/.test(String(cfg.url || '')), cfg.url);
+  check('Config real: os 5 CTAs usam o link configurado', cfg.hrefs.length === 5 && cfg.hrefs.every(h => h === cfg.url), JSON.stringify(cfg.hrefs));
+  check('Config real: preço exibido é R$ 27,90 em todos os pontos', cfg.price === 'R$ 27,90' && cfg.prices.length >= 4 && cfg.prices.every(p => p === 'R$ 27,90'), JSON.stringify(cfg.prices));
+  await page.close();
+}
+
 // ---------- 3) Checkout não configurado (placeholder) ----------
 console.log('\n[3] Checkout em modo de prévia (sem link configurado)');
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'LP_CONFIG', {
+      configurable: true,
+      set(value) {
+        const placeholder = Object.assign({}, value, { CHECKOUT_URL: 'COLOQUE_AQUI_O_LINK_DO_CHECKOUT_KIWIFY' });
+        Object.defineProperty(window, 'LP_CONFIG', { value: placeholder, writable: true, configurable: true });
+      },
+      get() { return undefined; }
+    });
+  });
   await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(300);
   const before = page.url();
   const hrefs = await page.evaluate(() => Array.from(document.querySelectorAll('[data-checkout]')).map(a => a.getAttribute('href')));

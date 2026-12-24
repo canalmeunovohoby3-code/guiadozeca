@@ -2,7 +2,7 @@
 
 Página de vendas estática, responsiva e sem dependências de framework, criada dentro do projeto **PRODUTO CANAL** como uma pasta separada. Ela reaproveita a identidade visual, o Zeca, a capa e os materiais gráficos já produzidos no kit.
 
-> **Status:** pronta para revisão. Nada foi publicado e o checkout ainda está sem link real (placeholder em `js/config.js`).
+> **Status:** checkout configurado para **https://pay.kiwify.com.br/gn9k50E**. Os arquivos estão no repositório GitHub `canalmeunovohoby3-code/guiadozeca` (branch `main`); a hospedagem da página ainda não foi ativada.
 
 ---
 
@@ -28,19 +28,19 @@ Todo o comportamento de compra está em **`js/config.js`**:
 
 ```js
 window.LP_CONFIG = {
-  CHECKOUT_URL: "COLOQUE_AQUI_O_LINK_DO_CHECKOUT_KIWIFY",
+  CHECKOUT_URL: "https://pay.kiwify.com.br/gn9k50E",
   PRICE_LABEL: "R$ 27,90",
   OPEN_IN_NEW_TAB: false
 };
 ```
 
-- **`CHECKOUT_URL`** — cole o link completo do checkout da Kiwify (ex.: `https://pay.kiwify.com.br/SEU-CODIGO`). Todos os botões com `data-checkout` recebem esse endereço automaticamente.
+- **`CHECKOUT_URL`** — link completo do checkout da Kiwify. Todos os botões com `data-checkout` recebem esse endereço automaticamente. O checkout configurado atualmente é **https://pay.kiwify.com.br/gn9k50E** (verificado com resposta HTTP 200).
 - **`PRICE_LABEL`** — texto do preço exibido em todos os pontos da página (hero, oferta, CTA final, barra mobile).
 - **`OPEN_IN_NEW_TAB`** — `false` abre na mesma aba (recomendado); `true` abre em nova aba.
 
-### Enquanto o link não é configurado
+### Se o link for removido ou voltar ao placeholder
 
-Os botões apontam para `#oferta` e, ao clicar, exibem um aviso discreto: *“O link do checkout ainda não foi configurado…”*. Nada navega e nenhum dado é enviado. Isso permite revisar a página sem link real. Também funciona como fallback se o JavaScript estiver desativado: os botões rolam até a oferta.
+Se `CHECKOUT_URL` ficar vazio, inválido ou com o texto `COLOQUE_AQUI_O_LINK_DO_CHECKOUT_KIWIFY`, os botões apontam para `#oferta` e, ao clicar, exibem um aviso discreto: *“O link do checkout ainda não foi configurado…”*. Nada navega e nenhum dado é enviado. Também funciona como fallback se o JavaScript estiver desativado: os botões rolam até a oferta.
 
 ### Botões de compra (5 no total)
 
@@ -128,14 +128,15 @@ Scripts em `qa/` (usam o Chrome instalado e `playwright-core`). No projeto origi
 
 ```powershell
 npm install
-node qa/interaction-test.mjs   # 85 verificações automatizadas
+node qa/interaction-test.mjs   # 88 verificações automatizadas
 node qa/capture.mjs            # screenshots e relatório visual (desktop, laptop, tablet, mobile, 320px)
 node qa/sections.mjs           # capturas por seção em desktop e mobile
 ```
 
 Resultados da última execução:
 
-- **85/85 testes aprovados** (`qa/interaction-report.json`):
+- **88/88 testes aprovados** (`qa/interaction-report.json`):
+  - Config real: `CHECKOUT_URL` é uma URL https da Kiwify, os 5 CTAs usam esse link e o preço aparece como R$ 27,90 em todos os pontos.
   - 12 larguras sem rolagem horizontal; header, CTA e palco do hero dentro da tela em todas; imagens visíveis carregadas.
   - FAQ: 8 perguntas, abertura/fechamento, fecha as demais, funciona com Enter; ARIA consistente.
   - Links internos com destino válido; 5 CTAs de checkout.
@@ -151,7 +152,7 @@ Resultados da última execução:
 
 ## 8. Checklist antes de publicar
 
-1. Editar `js/config.js` e colar o link real do checkout da Kiwify em `CHECKOUT_URL`.
+1. Checkout já configurado em `js/config.js` com `https://pay.kiwify.com.br/gn9k50E`; se o link mudar, editar apenas `CHECKOUT_URL`.
 2. Confirmar se o preço no checkout é R$ 27,90; se mudar, atualizar `PRICE_LABEL`.
 3. Decidir `OPEN_IN_NEW_TAB` (`false` por padrão).
 4. Ao publicar em um domínio, transformar `og:image` em URL absoluta (ex.: `https://seudominio.com.br/assets/img/kit-completo.png`) e, se quiser, adicionar `og:url`.
@@ -166,7 +167,7 @@ Resultados da última execução:
 - Não há rastreamento, pixel, cookie ou formulário por padrão. Se forem adicionados pixels, fazer isso no gerenciador da Kiwify ou em um trecho próprio, com aviso de privacidade correspondente.
 - O visual usa retratos e cenas do Zeca já existentes; nenhuma ilustração foi redesenhada ou alterada.
 - O FAQ menciona Adobe Acrobat Reader e Xodo apenas como exemplos de leitores compatíveis com formulários; o material não afirma que todos os aplicativos móveis salvam os campos — pelo contrário, orienta imprimir ou usar as linhas manuais quando necessário.
-- O link do checkout permanece como placeholder até a configuração; por isso, na prévia, os botões exibem o aviso em vez de navegar.
+- O checkout já está configurado para `https://pay.kiwify.com.br/gn9k50E`. Se o link for alterado para o placeholder, os botões passam a exibir o aviso em vez de navegar (comportamento coberto pelos testes).
 
 ---
 
