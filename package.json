@@ -1,0 +1,15 @@
+{
+  "name": "site-saindo-do-vermelho",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Página de vendas do kit Saindo do Vermelho com o Zeca (Juro que Aprendi)",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "test": "node qa/interaction-test.mjs",
+    "screens": "node qa/capture.mjs",
+    "sections": "node qa/sections.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

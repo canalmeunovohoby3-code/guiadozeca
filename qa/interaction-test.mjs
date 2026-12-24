@@ -1,0 +1,148 @@
+﻿import { createRequire } from 'node:module';
+import path from 'node:path'; import fs from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url)); const siteRoot = path.resolve(__dirname, '..');
+const require = createRequire(import.meta.url);
+let pw; try { pw = require('playwright-core'); } catch { pw = require(path.resolve(siteRoot, '..', 'SAINDO-DO-VERMELHO', 'FONTES', 'node_modules', 'playwright-core')); }
+const { chromium } = pw;
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--allow-file-access-from-files'] });
+const url = pathToFileURL(path.join(siteRoot, 'index.html')).href;
+const results = []; let failures = 0;
+function check(name, cond, detail='') { results.push({ name, ok: !!cond, detail: String(detail) }); if (!cond) { failures++; console.log('  FAIL:', name, detail); } }
+
+// ---------- 1) Overflow, imagens e touch em vários tamanhos ----------
+console.log('\n[1] Responsividade, imagens e botões');
+for (const width of [320, 360, 390, 414, 480, 768, 820, 900, 1024, 1280, 1440, 1920]) {
+  const height = width <= 480 ? 844 : 900;
+  const page = await browser.newPage({ viewport: { width, height } });
+  await page.goto(url, { waitUntil: 'load' });
+  await page.evaluate(async () => { await document.fonts.ready; });
+  await page.waitForTimeout(250);
+  const info = await page.evaluate(() => {
+    const de = document.documentElement;
+    const headerCta = document.querySelector('.header-cta').getBoundingClientRect();
+    const brand = document.querySelector('.site-header .brand').getBoundingClientRect();
+    const stage = document.querySelector('.hero-stage').getBoundingClientRect();
+    return { sw: de.scrollWidth, cw: de.clientWidth, iw: innerWidth, hdrRight: Math.round(headerCta.right), hdrLeft: Math.round(headerCta.left), brandRight: Math.round(brand.right), stageLeft: Math.round(stage.left), stageRight: Math.round(stage.right) };
+  });
+  check(`${width}px sem rolagem horizontal`, info.sw <= info.cw + 1, JSON.stringify(info));
+  check(`${width}px header CTA dentro da tela`, info.hdrRight <= width + 1 && info.hdrLeft >= 0, JSON.stringify(info));
+  check(`${width}px header sem sobreposição`, info.brandRight <= info.hdrLeft + 1, `brandRight=${info.brandRight} ctaLeft=${info.hdrLeft}`);
+  check(`${width}px palco do hero dentro da tela`, info.stageLeft >= -1 && info.stageRight <= width + 1, JSON.stringify(info));
+  // rola para carregar lazy images
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += Math.round(innerHeight * 0.6)) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 90)); } await new Promise(r => setTimeout(r, 700)); const imgs = Array.from(document.images).filter(i => i.offsetWidth > 0 || i.offsetHeight > 0); await Promise.all(imgs.map(i => new Promise(resolve => { if (i.complete && i.naturalWidth > 0) return resolve(); const done = () => resolve(); i.addEventListener('load', done, { once: true }); i.addEventListener('error', done, { once: true }); setTimeout(done, 2500); }))); await new Promise(r => setTimeout(r, 250)); });
+  const imgs = await page.evaluate(() => Array.from(document.images).filter(i => i.offsetWidth > 0 || i.offsetHeight > 0).map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
+  check(`${width}px imagens visíveis carregadas`, imgs.every(i => i.ok), imgs.filter(i => !i.ok).map(i => i.src).join(', '));
+  if (width <= 480) {
+    const sizes = await page.evaluate(() => Array.from(document.querySelectorAll('.header-cta, .hero-actions .btn, .mobile-cta .btn')).filter(el => el.offsetWidth > 0).map(el => ({ cls: el.className, w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height) })));
+    check(`${width}px botões com alvo >= 44px`, sizes.every(s => s.h >= 44), JSON.stringify(sizes));
+  }
+  await page.close();
+}
+
+// ---------- 2) FAQ interativo e links internos ----------
+console.log('\n[2] FAQ, links internos e navegação');
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors = []; page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(400);
+  const faqCount = await page.locator('.faq-item').count();
+  check('FAQ tem 8 perguntas', faqCount === 8, faqCount);
+  const initial = await page.evaluate(() => Array.from(document.querySelectorAll('.faq-item')).map(it => ({ open: it.classList.contains('is-open'), exp: it.querySelector('.faq-q').getAttribute('aria-expanded'), hidden: it.querySelector('.faq-a').getAttribute('aria-hidden'), h: it.querySelector('.faq-a').getBoundingClientRect().height })));
+  check('FAQ: primeira aberta e demais fechadas', initial[0].open && initial[0].exp === 'true' && initial[0].hidden === 'false' && initial[0].h > 20 && initial.slice(1).every(i => !i.open && i.exp === 'false' && i.hidden === 'true' && i.h < 2), JSON.stringify(initial.map(i => [i.open, Math.round(i.h)])));
+  await page.locator('.faq-q').nth(2).click(); await page.waitForTimeout(550);
+  const afterOpen = await page.evaluate(() => Array.from(document.querySelectorAll('.faq-item')).map(it => ({ open: it.classList.contains('is-open'), exp: it.querySelector('.faq-q').getAttribute('aria-expanded'), hidden: it.querySelector('.faq-a').getAttribute('aria-hidden'), h: it.querySelector('.faq-a').getBoundingClientRect().height })));
+  check('FAQ: abrir a 3ª fecha a 1ª', !afterOpen[0].open && afterOpen[0].exp === 'false' && afterOpen[2].open && afterOpen[2].exp === 'true' && afterOpen[2].hidden === 'false' && afterOpen[2].h > 30, JSON.stringify(afterOpen.map(i => [i.open, Math.round(i.h)])));
+  await page.locator('.faq-q').nth(2).click(); await page.waitForTimeout(500);
+  const afterClose = await page.evaluate(() => Array.from(document.querySelectorAll('.faq-item')).filter(it => it.classList.contains('is-open')).length);
+  check('FAQ: clicar de novo fecha', afterClose === 0, afterClose);
+  await page.locator('.faq-q').nth(3).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500);
+  check('FAQ: funciona com teclado (Enter)', await page.locator('.faq-item').nth(3).evaluate(it => it.classList.contains('is-open') && it.querySelector('.faq-q').getAttribute('aria-expanded') === 'true'));
+  // links internos
+  const anchors = await page.evaluate(() => Array.from(document.querySelectorAll('a[href^="#"]')).map(a => ({ href: a.getAttribute('href'), target: a.getAttribute('href') === '#' ? null : !!document.querySelector(a.getAttribute('href')), checkout: a.hasAttribute('data-checkout') })));
+  const internal = anchors.filter(a => !a.checkout);
+  check('Todos os links internos têm destino', internal.every(a => a.target), JSON.stringify(internal.filter(a => !a.target)));
+  check('Existem 5 CTAs de checkout', anchors.filter(a => a.checkout).length === 5, anchors.filter(a => a.checkout).length);
+  // navegação suave
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(200);
+  await page.locator('.nav a[href="#kit"]').click(); await page.waitForTimeout(1500);
+  const nav = await page.evaluate(() => { const r = document.getElementById('kit').getBoundingClientRect(); const h = document.getElementById('header').getBoundingClientRect(); return { top: Math.round(r.top), headerH: Math.round(h.height), hash: location.hash }; });
+  check('Navegação interna posiciona a seção abaixo do header', nav.hash === '#kit' && nav.top >= nav.headerH - 2 && nav.top <= nav.headerH + 40, JSON.stringify(nav));
+  check('Sem erros de JS/console', errors.length === 0, errors.join(' | '));
+  await page.close();
+}
+
+// ---------- 3) Checkout não configurado (placeholder) ----------
+console.log('\n[3] Checkout em modo de prévia (sem link configurado)');
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(300);
+  const before = page.url();
+  const hrefs = await page.evaluate(() => Array.from(document.querySelectorAll('[data-checkout]')).map(a => a.getAttribute('href')));
+  check('Placeholder: CTAs apontam para #oferta', hrefs.every(h => h === '#oferta'), JSON.stringify(hrefs));
+  await page.locator('.hero-actions [data-checkout]').click(); await page.waitForTimeout(350);
+  const toast = await page.evaluate(() => ({ visible: document.getElementById('toast').classList.contains('is-visible'), text: document.getElementById('toast').textContent, url: location.href }));
+  check('Placeholder: clique exibe aviso e não navega', toast.visible && /checkout/i.test(toast.text) && toast.url === before, JSON.stringify(toast));
+  await page.close();
+}
+
+// ---------- 4) Checkout configurado (simulação de produção) ----------
+console.log('\n[4] Checkout configurado (URL de teste interceptada)');
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'LP_CONFIG', {
+      configurable: true,
+      set(value) {
+        const configured = Object.assign({}, value, { CHECKOUT_URL: 'https://checkout.example.test/kiwify' });
+        Object.defineProperty(window, 'LP_CONFIG', { value: configured, writable: true, configurable: true });
+      },
+      get() { return undefined; }
+    });
+  });
+  await page.route('https://checkout.example.test/**', route => route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: '<!doctype html><html lang="pt-BR"><body><h1 id="ck">Checkout de teste</h1></body></html>' }));
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(300);
+  const links = await page.evaluate(() => Array.from(document.querySelectorAll('[data-checkout]')).map(a => ({ href: a.getAttribute('href'), target: a.getAttribute('target') })));
+  check('Configurado: todos os CTAs usam a URL do config', links.every(l => l.href === 'https://checkout.example.test/kiwify'), JSON.stringify(links));
+  check('Configurado: mesma aba por padrão', links.every(l => l.target === null));
+  await page.locator('.header-cta').click();
+  await page.waitForLoadState('domcontentloaded').catch(() => {});
+  await page.waitForTimeout(400);
+  check('Configurado: clique no CTA abre o checkout', page.url() === 'https://checkout.example.test/kiwify', page.url());
+  await page.close();
+}
+
+// ---------- 5) CTA fixo no celular ----------
+console.log('\n[5] CTA fixo no celular');
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(500);
+  const state = async () => page.evaluate(() => { const b = document.getElementById('mobileCta'); const cs = getComputedStyle(b); return { cls: b.classList.contains('is-visible'), hidden: b.getAttribute('aria-hidden'), vis: cs.visibility, tab: b.querySelector('a').getAttribute('tabindex') }; });
+  let s = await state();
+  check('Mobile CTA oculto no topo', !s.cls && s.hidden === 'true' && s.vis === 'hidden', JSON.stringify(s));
+  await page.evaluate(() => { const el = document.getElementById('kit'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY + 240); }); await page.waitForTimeout(550);
+  s = await state();
+  check('Mobile CTA aparece ao rolar pelo conteúdo', s.cls && s.hidden === 'false' && s.vis === 'visible' && s.tab === '0', JSON.stringify(s));
+  await page.evaluate(() => { const el = document.getElementById('oferta'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 60); }); await page.waitForTimeout(750);
+  s = await state();
+  check('Mobile CTA some na seção de oferta', !s.cls && s.hidden === 'true', JSON.stringify(s));
+  await page.evaluate(() => { const el = document.querySelector('.final-cta'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 200); }); await page.waitForTimeout(750);
+  s = await state();
+  check('Mobile CTA some no CTA final', !s.cls && s.hidden === 'true', JSON.stringify(s));
+  await page.evaluate(() => { const el = document.getElementById('problema'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY + 120); }); await page.waitForTimeout(650);
+  s = await state();
+  check('Mobile CTA reaparece ao voltar ao conteúdo', s.cls && s.hidden === 'false', JSON.stringify(s));
+  await page.close();
+}
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(300);
+  const display = await page.evaluate(() => getComputedStyle(document.getElementById('mobileCta')).display);
+  check('Mobile CTA não aparece no desktop', display === 'none', display);
+  await page.close();
+}
+
+fs.writeFileSync(path.join(__dirname, 'interaction-report.json'), JSON.stringify({ ok: failures === 0, failures, total: results.length, results }, null, 2));
+console.log(`\n${failures === 0 ? 'TODOS OS TESTES PASSARAM' : 'FALHAS: ' + failures} (${results.length - failures}/${results.length})`);
+await browser.close();
+process.exit(failures === 0 ? 0 : 1);

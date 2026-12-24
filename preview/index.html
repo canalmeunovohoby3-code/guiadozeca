@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévia para aprovação — Página de vendas Saindo do Vermelho com o Zeca</title>
+<style>
+  :root { --navy:#14213D; --mustard:#E8A812; --cream:#FFF8EC; --line:rgba(20,33,61,.14); --muted:#5C6578; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#EFE8DA; color:var(--navy); font-family:"Segoe UI", system-ui, -apple-system, sans-serif; line-height:1.5; }
+  .wrap { width:min(1240px, 100% - 40px); margin:0 auto; padding:34px 0 60px; }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:10px; }
+  .eyebrow { font-size:11px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:#2B4C7E; margin:0 0 6px; }
+  h1 { font-size:clamp(24px, 3vw, 38px); line-height:1.1; letter-spacing:-.02em; margin:0 0 6px; }
+  .sub { margin:0; color:var(--muted); font-size:15px; max-width:720px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--mustard); color:var(--navy); font-weight:800; font-size:13px; text-decoration:none; border-radius:999px; padding:13px 20px; box-shadow:0 6px 0 rgba(20,33,61,.14); white-space:nowrap; }
+  .btn:hover { background:#F2B41E; }
+  .note { background:#fff8ec; border:1px solid var(--line); border-left:4px solid var(--mustard); border-radius:0 12px 12px 0; padding:12px 16px; margin:18px 0 28px; font-size:14px; color:#2A3348; }
+  .note code { background:rgba(20,33,61,.08); padding:2px 6px; border-radius:5px; font-size:13px; }
+  h2 { font-size:20px; margin:34px 0 12px; }
+  .gallery { display:grid; gap:18px; }
+  .g-desktop { grid-template-columns:repeat(3, 1fr); align-items:start; }
+  .g-mobile { grid-template-columns:repeat(4, 1fr); align-items:start; }
+  figure { margin:0; background:#fffdf8; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 12px 28px rgba(20,33,61,.08); }
+  figure a { display:block; }
+  figure img { display:block; width:100%; height:auto; }
+  figcaption { padding:10px 13px 12px; font-size:12.5px; font-weight:700; color:var(--navy); border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; }
+  figcaption span { color:var(--muted); font-weight:500; }
+  .full { display:grid; grid-template-columns: 1.15fr .85fr; gap:18px; align-items:start; margin-top:18px; }
+  .full figure { max-height:none; }
+  .full img { width:100%; }
+  .full .cap { position:sticky; top:14px; }
+  @media (max-width: 900px) { .g-desktop { grid-template-columns:repeat(2, 1fr); } .g-mobile { grid-template-columns:repeat(2, 1fr); } .full { grid-template-columns:1fr; } }
+  @media (max-width: 560px) { .wrap { width:calc(100% - 28px); padding-top:22px; } .g-desktop, .g-mobile { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Prévia para aprovação · não publicada</p>
+      <h1>Página de vendas — Saindo do Vermelho com o Zeca</h1>
+      <p class="sub">Capturas reais da página em <strong>desktop (1440px)</strong> e <strong>celular (390px)</strong>. Clique em qualquer imagem para abrir em tamanho real ou abra a página navegável.</p>
+    </div>
+    <a class="btn" href="../index.html" target="_blank" rel="noopener">Abrir a página →</a>
+  </header>
+
+  <div class="note">
+    <strong>Antes de publicar:</strong> edite <code>js/config.js</code> e cole o link do checkout da Kiwify em <code>CHECKOUT_URL</code>. Enquanto o link não for configurado, os botões exibem um aviso e não navegam. O preço exibido também é controlado por <code>PRICE_LABEL</code> (atual: R$ 27,90).
+  </div>
+
+  <h2>Desktop · 1440px</h2>
+  <div class="gallery g-desktop">
+    <figure><a href="desktop-hero.png" target="_blank"><img src="desktop-hero.png" alt="Primeira dobra no desktop" loading="lazy"></a><figcaption>Primeira dobra <span>Hero + kit</span></figcaption></figure>
+    <figure><a href="desktop-kit.png" target="_blank"><img src="desktop-kit.png" alt="Seção de apresentação do kit no desktop" loading="lazy"></a><figcaption>Apresentação do kit <span>Guia em destaque</span></figcaption></figure>
+    <figure><a href="desktop-kit-cards.png" target="_blank"><img src="desktop-kit-cards.png" alt="Cards dos materiais no desktop" loading="lazy"></a><figcaption>Os 4 materiais <span>Capas + páginas reais</span></figcaption></figure>
+    <figure><a href="desktop-como-funciona.png" target="_blank"><img src="desktop-como-funciona.png" alt="Seção como funciona no desktop" loading="lazy"></a><figcaption>Como funciona <span>3 passos</span></figcaption></figure>
+    <figure><a href="desktop-oferta.png" target="_blank"><img src="desktop-oferta.png" alt="Seção de oferta no desktop" loading="lazy"></a><figcaption>Oferta <span>R$ 27,90</span></figcaption></figure>
+    <figure><a href="desktop-duvidas.png" target="_blank"><img src="desktop-duvidas.png" alt="Seção de dúvidas frequentes no desktop" loading="lazy"></a><figcaption>Dúvidas frequentes <span>Acordeão interativo</span></figcaption></figure>
+  </div>
+
+  <h2>Celular · 390px</h2>
+  <div class="gallery g-mobile">
+    <figure><a href="mobile-hero.png" target="_blank"><img src="mobile-hero.png" alt="Primeira dobra no celular" loading="lazy"></a><figcaption>Primeira dobra</figcaption></figure>
+    <figure><a href="mobile-material.png" target="_blank"><img src="mobile-material.png" alt="Card de material no celular" loading="lazy"></a><figcaption>Material + CTA fixo</figcaption></figure>
+    <figure><a href="mobile-oferta-topo.png" target="_blank"><img src="mobile-oferta-topo.png" alt="Oferta no celular" loading="lazy"></a><figcaption>Oferta</figcaption></figure>
+    <figure><a href="mobile-oferta.png" target="_blank"><img src="mobile-oferta.png" alt="Visual da oferta no celular" loading="lazy"></a><figcaption>Visual do kit</figcaption></figure>
+  </div>
+
+  <h2>Página completa</h2>
+  <div class="full">
+    <figure class="cap"><a href="desktop-pagina-completa.png" target="_blank"><img src="desktop-pagina-completa.png" alt="Página completa no desktop" loading="lazy"></a><figcaption>Desktop · 1440px <span>clique para ampliar</span></figcaption></figure>
+    <figure><a href="mobile-pagina-completa.png" target="_blank"><img src="mobile-pagina-completa.png" alt="Página completa no celular" loading="lazy"></a><figcaption>Celular · 390px <span>clique para ampliar</span></figcaption></figure>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,432 @@
+{
+  "ok": true,
+  "failures": 0,
+  "total": 85,
+  "results": [
+    {
+      "name": "320px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":320,\"cw\":320,\"iw\":320,\"hdrRight\":304,\"hdrLeft\":205,\"brandRight\":191,\"stageLeft\":16,\"stageRight\":304}"
+    },
+    {
+      "name": "320px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":320,\"cw\":320,\"iw\":320,\"hdrRight\":304,\"hdrLeft\":205,\"brandRight\":191,\"stageLeft\":16,\"stageRight\":304}"
+    },
+    {
+      "name": "320px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=191 ctaLeft=205"
+    },
+    {
+      "name": "320px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":320,\"cw\":320,\"iw\":320,\"hdrRight\":304,\"hdrLeft\":205,\"brandRight\":191,\"stageLeft\":16,\"stageRight\":304}"
+    },
+    {
+      "name": "320px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "320px botões com alvo >= 44px",
+      "ok": true,
+      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":99,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":288,\"h\":62},{\"cls\":\"btn btn--primary btn--sm\",\"w\":138,\"h\":48}]"
+    },
+    {
+      "name": "360px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":360,\"cw\":360,\"iw\":360,\"hdrRight\":344,\"hdrLeft\":245,\"brandRight\":191,\"stageLeft\":16,\"stageRight\":344}"
+    },
+    {
+      "name": "360px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":360,\"cw\":360,\"iw\":360,\"hdrRight\":344,\"hdrLeft\":245,\"brandRight\":191,\"stageLeft\":16,\"stageRight\":344}"
+    },
+    {
+      "name": "360px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=191 ctaLeft=245"
+    },
+    {
+      "name": "360px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":360,\"cw\":360,\"iw\":360,\"hdrRight\":344,\"hdrLeft\":245,\"brandRight\":191,\"stageLeft\":16,\"stageRight\":344}"
+    },
+    {
+      "name": "360px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "360px botões com alvo >= 44px",
+      "ok": true,
+      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":99,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":328,\"h\":62},{\"cls\":\"btn btn--primary btn--sm\",\"w\":138,\"h\":48}]"
+    },
+    {
+      "name": "390px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":390,\"cw\":390,\"iw\":390,\"hdrRight\":370,\"hdrLeft\":229,\"brandRight\":206,\"stageLeft\":20,\"stageRight\":370}"
+    },
+    {
+      "name": "390px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":390,\"cw\":390,\"iw\":390,\"hdrRight\":370,\"hdrLeft\":229,\"brandRight\":206,\"stageLeft\":20,\"stageRight\":370}"
+    },
+    {
+      "name": "390px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=206 ctaLeft=229"
+    },
+    {
+      "name": "390px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":390,\"cw\":390,\"iw\":390,\"hdrRight\":370,\"hdrLeft\":229,\"brandRight\":206,\"stageLeft\":20,\"stageRight\":370}"
+    },
+    {
+      "name": "390px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390px botões com alvo >= 44px",
+      "ok": true,
+      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":141,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":350,\"h\":65},{\"cls\":\"btn btn--primary btn--sm\",\"w\":150,\"h\":48}]"
+    },
+    {
+      "name": "414px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":414,\"cw\":414,\"iw\":414,\"hdrRight\":394,\"hdrLeft\":253,\"brandRight\":206,\"stageLeft\":20,\"stageRight\":394}"
+    },
+    {
+      "name": "414px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":414,\"cw\":414,\"iw\":414,\"hdrRight\":394,\"hdrLeft\":253,\"brandRight\":206,\"stageLeft\":20,\"stageRight\":394}"
+    },
+    {
+      "name": "414px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=206 ctaLeft=253"
+    },
+    {
+      "name": "414px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":414,\"cw\":414,\"iw\":414,\"hdrRight\":394,\"hdrLeft\":253,\"brandRight\":206,\"stageLeft\":20,\"stageRight\":394}"
+    },
+    {
+      "name": "414px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "414px botões com alvo >= 44px",
+      "ok": true,
+      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":141,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":374,\"h\":65},{\"cls\":\"btn btn--primary btn--sm\",\"w\":150,\"h\":48}]"
+    },
+    {
+      "name": "480px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":480,\"cw\":480,\"iw\":480,\"hdrRight\":460,\"hdrLeft\":319,\"brandRight\":206,\"stageLeft\":20,\"stageRight\":460}"
+    },
+    {
+      "name": "480px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":480,\"cw\":480,\"iw\":480,\"hdrRight\":460,\"hdrLeft\":319,\"brandRight\":206,\"stageLeft\":20,\"stageRight\":460}"
+    },
+    {
+      "name": "480px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=206 ctaLeft=319"
+    },
+    {
+      "name": "480px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":480,\"cw\":480,\"iw\":480,\"hdrRight\":460,\"hdrLeft\":319,\"brandRight\":206,\"stageLeft\":20,\"stageRight\":460}"
+    },
+    {
+      "name": "480px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "480px botões com alvo >= 44px",
+      "ok": true,
+      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":141,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":440,\"h\":62},{\"cls\":\"btn btn--primary btn--sm\",\"w\":150,\"h\":48}]"
+    },
+    {
+      "name": "768px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":768,\"cw\":768,\"iw\":768,\"hdrRight\":740,\"hdrLeft\":569,\"brandRight\":272,\"stageLeft\":124,\"stageRight\":644}"
+    },
+    {
+      "name": "768px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":768,\"cw\":768,\"iw\":768,\"hdrRight\":740,\"hdrLeft\":569,\"brandRight\":272,\"stageLeft\":124,\"stageRight\":644}"
+    },
+    {
+      "name": "768px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=272 ctaLeft=569"
+    },
+    {
+      "name": "768px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":768,\"cw\":768,\"iw\":768,\"hdrRight\":740,\"hdrLeft\":569,\"brandRight\":272,\"stageLeft\":124,\"stageRight\":644}"
+    },
+    {
+      "name": "768px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "820px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":820,\"cw\":820,\"iw\":820,\"hdrRight\":792,\"hdrLeft\":621,\"brandRight\":272,\"stageLeft\":150,\"stageRight\":670}"
+    },
+    {
+      "name": "820px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":820,\"cw\":820,\"iw\":820,\"hdrRight\":792,\"hdrLeft\":621,\"brandRight\":272,\"stageLeft\":150,\"stageRight\":670}"
+    },
+    {
+      "name": "820px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=272 ctaLeft=621"
+    },
+    {
+      "name": "820px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":820,\"cw\":820,\"iw\":820,\"hdrRight\":792,\"hdrLeft\":621,\"brandRight\":272,\"stageLeft\":150,\"stageRight\":670}"
+    },
+    {
+      "name": "820px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "900px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":900,\"cw\":900,\"iw\":900,\"hdrRight\":872,\"hdrLeft\":701,\"brandRight\":272,\"stageLeft\":190,\"stageRight\":710}"
+    },
+    {
+      "name": "900px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":900,\"cw\":900,\"iw\":900,\"hdrRight\":872,\"hdrLeft\":701,\"brandRight\":272,\"stageLeft\":190,\"stageRight\":710}"
+    },
+    {
+      "name": "900px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=272 ctaLeft=701"
+    },
+    {
+      "name": "900px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":900,\"cw\":900,\"iw\":900,\"hdrRight\":872,\"hdrLeft\":701,\"brandRight\":272,\"stageLeft\":190,\"stageRight\":710}"
+    },
+    {
+      "name": "900px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1024px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":1024,\"cw\":1024,\"iw\":1024,\"hdrRight\":996,\"hdrLeft\":825,\"brandRight\":272,\"stageLeft\":541,\"stageRight\":996}"
+    },
+    {
+      "name": "1024px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":1024,\"cw\":1024,\"iw\":1024,\"hdrRight\":996,\"hdrLeft\":825,\"brandRight\":272,\"stageLeft\":541,\"stageRight\":996}"
+    },
+    {
+      "name": "1024px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=272 ctaLeft=825"
+    },
+    {
+      "name": "1024px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":1024,\"cw\":1024,\"iw\":1024,\"hdrRight\":996,\"hdrLeft\":825,\"brandRight\":272,\"stageLeft\":541,\"stageRight\":996}"
+    },
+    {
+      "name": "1024px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1280px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":1280,\"cw\":1280,\"iw\":1280,\"hdrRight\":1212,\"hdrLeft\":1041,\"brandRight\":312,\"stageLeft\":677,\"stageRight\":1212}"
+    },
+    {
+      "name": "1280px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":1280,\"cw\":1280,\"iw\":1280,\"hdrRight\":1212,\"hdrLeft\":1041,\"brandRight\":312,\"stageLeft\":677,\"stageRight\":1212}"
+    },
+    {
+      "name": "1280px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=312 ctaLeft=1041"
+    },
+    {
+      "name": "1280px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":1280,\"cw\":1280,\"iw\":1280,\"hdrRight\":1212,\"hdrLeft\":1041,\"brandRight\":312,\"stageLeft\":677,\"stageRight\":1212}"
+    },
+    {
+      "name": "1280px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1440px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":1440,\"cw\":1440,\"iw\":1440,\"hdrRight\":1292,\"hdrLeft\":1121,\"brandRight\":392,\"stageLeft\":757,\"stageRight\":1292}"
+    },
+    {
+      "name": "1440px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":1440,\"cw\":1440,\"iw\":1440,\"hdrRight\":1292,\"hdrLeft\":1121,\"brandRight\":392,\"stageLeft\":757,\"stageRight\":1292}"
+    },
+    {
+      "name": "1440px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=392 ctaLeft=1121"
+    },
+    {
+      "name": "1440px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":1440,\"cw\":1440,\"iw\":1440,\"hdrRight\":1292,\"hdrLeft\":1121,\"brandRight\":392,\"stageLeft\":757,\"stageRight\":1292}"
+    },
+    {
+      "name": "1440px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920px sem rolagem horizontal",
+      "ok": true,
+      "detail": "{\"sw\":1920,\"cw\":1920,\"iw\":1920,\"hdrRight\":1532,\"hdrLeft\":1361,\"brandRight\":632,\"stageLeft\":997,\"stageRight\":1532}"
+    },
+    {
+      "name": "1920px header CTA dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":1920,\"cw\":1920,\"iw\":1920,\"hdrRight\":1532,\"hdrLeft\":1361,\"brandRight\":632,\"stageLeft\":997,\"stageRight\":1532}"
+    },
+    {
+      "name": "1920px header sem sobreposição",
+      "ok": true,
+      "detail": "brandRight=632 ctaLeft=1361"
+    },
+    {
+      "name": "1920px palco do hero dentro da tela",
+      "ok": true,
+      "detail": "{\"sw\":1920,\"cw\":1920,\"iw\":1920,\"hdrRight\":1532,\"hdrLeft\":1361,\"brandRight\":632,\"stageLeft\":997,\"stageRight\":1532}"
+    },
+    {
+      "name": "1920px imagens visíveis carregadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "FAQ tem 8 perguntas",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "FAQ: primeira aberta e demais fechadas",
+      "ok": true,
+      "detail": "[[true,73],[false,0],[false,0],[false,0],[false,0],[false,0],[false,0],[false,0]]"
+    },
+    {
+      "name": "FAQ: abrir a 3ª fecha a 1ª",
+      "ok": true,
+      "detail": "[[false,0],[false,0],[true,124],[false,0],[false,0],[false,0],[false,0],[false,0]]"
+    },
+    {
+      "name": "FAQ: clicar de novo fecha",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "FAQ: funciona com teclado (Enter)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Todos os links internos têm destino",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Existem 5 CTAs de checkout",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "Navegação interna posiciona a seção abaixo do header",
+      "ok": true,
+      "detail": "{\"top\":92,\"headerH\":64,\"hash\":\"#kit\"}"
+    },
+    {
+      "name": "Sem erros de JS/console",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Placeholder: CTAs apontam para #oferta",
+      "ok": true,
+      "detail": "[\"#oferta\",\"#oferta\",\"#oferta\",\"#oferta\",\"#oferta\"]"
+    },
+    {
+      "name": "Placeholder: clique exibe aviso e não navega",
+      "ok": true,
+      "detail": "{\"visible\":true,\"text\":\"O link do checkout ainda não foi configurado. Edite o arquivo js/config.js e cole o link da Kiwify.\",\"url\":\"file:///C:/Users/TIAGO/Desktop/PRODUTO%20CANAL/SITE-SAINDO-DO-VERMELHO/index.html\"}"
+    },
+    {
+      "name": "Configurado: todos os CTAs usam a URL do config",
+      "ok": true,
+      "detail": "[{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null}]"
+    },
+    {
+      "name": "Configurado: mesma aba por padrão",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Configurado: clique no CTA abre o checkout",
+      "ok": true,
+      "detail": "https://checkout.example.test/kiwify"
+    },
+    {
+      "name": "Mobile CTA oculto no topo",
+      "ok": true,
+      "detail": "{\"cls\":false,\"hidden\":\"true\",\"vis\":\"hidden\",\"tab\":\"-1\"}"
+    },
+    {
+      "name": "Mobile CTA aparece ao rolar pelo conteúdo",
+      "ok": true,
+      "detail": "{\"cls\":true,\"hidden\":\"false\",\"vis\":\"visible\",\"tab\":\"0\"}"
+    },
+    {
+      "name": "Mobile CTA some na seção de oferta",
+      "ok": true,
+      "detail": "{\"cls\":false,\"hidden\":\"true\",\"vis\":\"hidden\",\"tab\":\"-1\"}"
+    },
+    {
+      "name": "Mobile CTA some no CTA final",
+      "ok": true,
+      "detail": "{\"cls\":false,\"hidden\":\"true\",\"vis\":\"hidden\",\"tab\":\"-1\"}"
+    },
+    {
+      "name": "Mobile CTA reaparece ao voltar ao conteúdo",
+      "ok": true,
+      "detail": "{\"cls\":true,\"hidden\":\"false\",\"vis\":\"visible\",\"tab\":\"0\"}"
+    },
+    {
+      "name": "Mobile CTA não aparece no desktop",
+      "ok": true,
+      "detail": "none"
+    }
+  ]
+}

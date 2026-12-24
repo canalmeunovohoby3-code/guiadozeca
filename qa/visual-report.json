@@ -1,0 +1,1017 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "errors": [],
+    "failed": [],
+    "metrics": {
+      "title": "Saindo do Vermelho com o Zeca | Organize suas dívidas e respire",
+      "lang": "pt-BR",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 6731,
+      "h1": "O salário cai, as contas chegam… e parece que o dinheiro nunca é suficiente?",
+      "h1Size": "62.32px",
+      "sections": [
+        {
+          "id": "inicio",
+          "top": 0,
+          "height": 973
+        },
+        {
+          "id": "problema",
+          "top": 973,
+          "height": 888
+        },
+        {
+          "id": "kit",
+          "top": 1860,
+          "height": 1639
+        },
+        {
+          "id": "como-funciona",
+          "top": 3499,
+          "height": 820
+        },
+        {
+          "id": "oferta",
+          "top": 4319,
+          "height": 865
+        },
+        {
+          "id": "duvidas",
+          "top": 5184,
+          "height": 1243
+        }
+      ],
+      "ctas": [
+        {
+          "text": "Quero meu kit",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero começar a organizar minhas dívidas",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero meu kit completo",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "QUERO MEU KIT COMPLETO",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero meu kit",
+          "href": "#oferta",
+          "visible": false
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/img/logo.png",
+          "ok": true,
+          "w": 220,
+          "h": 220
+        },
+        {
+          "src": "assets/zeca/zeca-boas-vindas.png",
+          "ok": true,
+          "w": 528,
+          "h": 760
+        },
+        {
+          "src": "assets/img/capa-guia.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-desafio.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-kit.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-mapa.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/zeca/zeca-preocupado.png",
+          "ok": true,
+          "w": 271,
+          "h": 620
+        },
+        {
+          "src": "assets/img/capa-guia.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-guia.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-desafio.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-desafio.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-kit.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-kit.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-mapa.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-mapa.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/zeca/zeca-caminhando.png",
+          "ok": false,
+          "w": 0,
+          "h": 0
+        },
+        {
+          "src": "assets/img/pagina-bonus.png",
+          "ok": true,
+          "w": 620,
+          "h": 877
+        },
+        {
+          "src": "assets/zeca/zeca-positivo.png",
+          "ok": true,
+          "w": 340,
+          "h": 760
+        },
+        {
+          "src": "assets/zeca/zeca-atencao.png",
+          "ok": true,
+          "w": 359,
+          "h": 620
+        },
+        {
+          "src": "assets/img/logo.png",
+          "ok": true,
+          "w": 220,
+          "h": 220
+        }
+      ],
+      "brokenImages": [
+        {
+          "src": "assets/zeca/zeca-caminhando.png",
+          "ok": false,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "bodyFont": "\"DM Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "bodyBg": "rgb(255, 248, 236)",
+      "revealHidden": 0
+    }
+  },
+  {
+    "name": "laptop",
+    "viewport": {
+      "width": 1180,
+      "height": 800
+    },
+    "errors": [],
+    "failed": [],
+    "metrics": {
+      "title": "Saindo do Vermelho com o Zeca | Organize suas dívidas e respire",
+      "lang": "pt-BR",
+      "scrollWidth": 1180,
+      "clientWidth": 1180,
+      "innerWidth": 1180,
+      "scrollHeight": 6472,
+      "h1": "O salário cai, as contas chegam… e parece que o dinheiro nunca é suficiente?",
+      "h1Size": "53.09px",
+      "sections": [
+        {
+          "id": "inicio",
+          "top": 0,
+          "height": 873
+        },
+        {
+          "id": "problema",
+          "top": 873,
+          "height": 878
+        },
+        {
+          "id": "kit",
+          "top": 1750,
+          "height": 1604
+        },
+        {
+          "id": "como-funciona",
+          "top": 3354,
+          "height": 785
+        },
+        {
+          "id": "oferta",
+          "top": 4139,
+          "height": 789
+        },
+        {
+          "id": "duvidas",
+          "top": 4928,
+          "height": 1240
+        }
+      ],
+      "ctas": [
+        {
+          "text": "Quero meu kit",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero começar a organizar minhas dívidas",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero meu kit completo",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "QUERO MEU KIT COMPLETO",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero meu kit",
+          "href": "#oferta",
+          "visible": false
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/img/logo.png",
+          "ok": true,
+          "w": 220,
+          "h": 220
+        },
+        {
+          "src": "assets/zeca/zeca-boas-vindas.png",
+          "ok": true,
+          "w": 528,
+          "h": 760
+        },
+        {
+          "src": "assets/img/capa-guia.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-desafio.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-kit.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-mapa.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/zeca/zeca-preocupado.png",
+          "ok": true,
+          "w": 271,
+          "h": 620
+        },
+        {
+          "src": "assets/img/capa-guia.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-guia.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-desafio.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-desafio.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-kit.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-kit.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-mapa.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-mapa.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/zeca/zeca-caminhando.png",
+          "ok": true,
+          "w": 402,
+          "h": 760
+        },
+        {
+          "src": "assets/img/pagina-bonus.png",
+          "ok": true,
+          "w": 620,
+          "h": 877
+        },
+        {
+          "src": "assets/zeca/zeca-positivo.png",
+          "ok": true,
+          "w": 340,
+          "h": 760
+        },
+        {
+          "src": "assets/zeca/zeca-atencao.png",
+          "ok": true,
+          "w": 359,
+          "h": 620
+        },
+        {
+          "src": "assets/img/logo.png",
+          "ok": true,
+          "w": 220,
+          "h": 220
+        }
+      ],
+      "brokenImages": [],
+      "bodyFont": "\"DM Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "bodyBg": "rgb(255, 248, 236)",
+      "revealHidden": 0
+    }
+  },
+  {
+    "name": "tablet",
+    "viewport": {
+      "width": 820,
+      "height": 1100
+    },
+    "errors": [],
+    "failed": [],
+    "metrics": {
+      "title": "Saindo do Vermelho com o Zeca | Organize suas dívidas e respire",
+      "lang": "pt-BR",
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "innerWidth": 820,
+      "scrollHeight": 9037,
+      "h1": "O salário cai, as contas chegam… e parece que o dinheiro nunca é suficiente?",
+      "h1Size": "49.2px",
+      "sections": [
+        {
+          "id": "inicio",
+          "top": 0,
+          "height": 1139
+        },
+        {
+          "id": "problema",
+          "top": 1139,
+          "height": 926
+        },
+        {
+          "id": "kit",
+          "top": 2065,
+          "height": 2911
+        },
+        {
+          "id": "como-funciona",
+          "top": 4976,
+          "height": 1108
+        },
+        {
+          "id": "oferta",
+          "top": 6084,
+          "height": 1143
+        },
+        {
+          "id": "duvidas",
+          "top": 7227,
+          "height": 1404
+        }
+      ],
+      "ctas": [
+        {
+          "text": "Quero meu kit",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero começar a organizar minhas dívidas",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero meu kit completo",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "QUERO MEU KIT COMPLETO",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero meu kit",
+          "href": "#oferta",
+          "visible": true
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/img/logo.png",
+          "ok": true,
+          "w": 220,
+          "h": 220
+        },
+        {
+          "src": "assets/zeca/zeca-boas-vindas.png",
+          "ok": true,
+          "w": 528,
+          "h": 760
+        },
+        {
+          "src": "assets/img/capa-guia.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-desafio.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-kit.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-mapa.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/zeca/zeca-preocupado.png",
+          "ok": true,
+          "w": 271,
+          "h": 620
+        },
+        {
+          "src": "assets/img/capa-guia.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-guia.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-desafio.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-desafio.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-kit.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-kit.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-mapa.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-mapa.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/zeca/zeca-caminhando.png",
+          "ok": true,
+          "w": 402,
+          "h": 760
+        },
+        {
+          "src": "assets/img/pagina-bonus.png",
+          "ok": true,
+          "w": 620,
+          "h": 877
+        },
+        {
+          "src": "assets/zeca/zeca-positivo.png",
+          "ok": true,
+          "w": 340,
+          "h": 760
+        },
+        {
+          "src": "assets/zeca/zeca-atencao.png",
+          "ok": true,
+          "w": 359,
+          "h": 620
+        },
+        {
+          "src": "assets/img/logo.png",
+          "ok": true,
+          "w": 220,
+          "h": 220
+        }
+      ],
+      "brokenImages": [],
+      "bodyFont": "\"DM Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "bodyBg": "rgb(255, 248, 236)",
+      "revealHidden": 0
+    }
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "failed": [],
+    "metrics": {
+      "title": "Saindo do Vermelho com o Zeca | Organize suas dívidas e respire",
+      "lang": "pt-BR",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "innerWidth": 390,
+      "scrollHeight": 9796,
+      "h1": "O salário cai, as contas chegam… e parece que o dinheiro nunca é suficiente?",
+      "h1Size": "36.66px",
+      "sections": [
+        {
+          "id": "inicio",
+          "top": 0,
+          "height": 1087
+        },
+        {
+          "id": "problema",
+          "top": 1087,
+          "height": 1026
+        },
+        {
+          "id": "kit",
+          "top": 2113,
+          "height": 3427
+        },
+        {
+          "id": "como-funciona",
+          "top": 5540,
+          "height": 1129
+        },
+        {
+          "id": "oferta",
+          "top": 6668,
+          "height": 1196
+        },
+        {
+          "id": "duvidas",
+          "top": 7865,
+          "height": 1464
+        }
+      ],
+      "ctas": [
+        {
+          "text": "Quero meu kit",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero começar a organizar minhas dívidas",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero meu kit completo",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "QUERO MEU KIT COMPLETO",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero meu kit",
+          "href": "#oferta",
+          "visible": true
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/img/logo.png",
+          "ok": true,
+          "w": 220,
+          "h": 220
+        },
+        {
+          "src": "assets/zeca/zeca-boas-vindas.png",
+          "ok": true,
+          "w": 528,
+          "h": 760
+        },
+        {
+          "src": "assets/img/capa-guia.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-desafio.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-kit.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-mapa.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/zeca/zeca-preocupado.png",
+          "ok": true,
+          "w": 271,
+          "h": 620
+        },
+        {
+          "src": "assets/img/capa-guia.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-guia.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-desafio.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-desafio.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-kit.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-kit.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-mapa.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-mapa.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/zeca/zeca-caminhando.png",
+          "ok": true,
+          "w": 402,
+          "h": 760
+        },
+        {
+          "src": "assets/img/pagina-bonus.png",
+          "ok": true,
+          "w": 620,
+          "h": 877
+        },
+        {
+          "src": "assets/zeca/zeca-positivo.png",
+          "ok": true,
+          "w": 340,
+          "h": 760
+        },
+        {
+          "src": "assets/img/logo.png",
+          "ok": true,
+          "w": 220,
+          "h": 220
+        }
+      ],
+      "brokenImages": [],
+      "bodyFont": "\"DM Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "bodyBg": "rgb(255, 248, 236)",
+      "revealHidden": 0
+    }
+  },
+  {
+    "name": "small",
+    "viewport": {
+      "width": 320,
+      "height": 720
+    },
+    "errors": [],
+    "failed": [],
+    "metrics": {
+      "title": "Saindo do Vermelho com o Zeca | Organize suas dívidas e respire",
+      "lang": "pt-BR",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 10593,
+      "h1": "O salário cai, as contas chegam… e parece que o dinheiro nunca é suficiente?",
+      "h1Size": "33.28px",
+      "sections": [
+        {
+          "id": "inicio",
+          "top": 0,
+          "height": 1010
+        },
+        {
+          "id": "problema",
+          "top": 1010,
+          "height": 1165
+        },
+        {
+          "id": "kit",
+          "top": 2175,
+          "height": 3867
+        },
+        {
+          "id": "como-funciona",
+          "top": 6042,
+          "height": 1272
+        },
+        {
+          "id": "oferta",
+          "top": 7314,
+          "height": 1262
+        },
+        {
+          "id": "duvidas",
+          "top": 8576,
+          "height": 1538
+        }
+      ],
+      "ctas": [
+        {
+          "text": "Quero meu kit",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero começar a organizar minhas dívidas",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero meu kit completo",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "QUERO MEU KIT COMPLETO",
+          "href": "#oferta",
+          "visible": true
+        },
+        {
+          "text": "Quero meu kit",
+          "href": "#oferta",
+          "visible": true
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/img/logo.png",
+          "ok": true,
+          "w": 220,
+          "h": 220
+        },
+        {
+          "src": "assets/zeca/zeca-boas-vindas.png",
+          "ok": true,
+          "w": 528,
+          "h": 760
+        },
+        {
+          "src": "assets/img/capa-guia.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-desafio.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-kit.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/capa-mapa.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/zeca/zeca-preocupado.png",
+          "ok": true,
+          "w": 271,
+          "h": 620
+        },
+        {
+          "src": "assets/img/capa-guia.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-guia.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-desafio.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-desafio.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-kit.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-kit.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/img/capa-mapa.png",
+          "ok": true,
+          "w": 520,
+          "h": 736
+        },
+        {
+          "src": "assets/img/pagina-mapa.png",
+          "ok": true,
+          "w": 560,
+          "h": 792
+        },
+        {
+          "src": "assets/zeca/zeca-caminhando.png",
+          "ok": true,
+          "w": 402,
+          "h": 760
+        },
+        {
+          "src": "assets/img/pagina-bonus.png",
+          "ok": true,
+          "w": 620,
+          "h": 877
+        },
+        {
+          "src": "assets/zeca/zeca-positivo.png",
+          "ok": true,
+          "w": 340,
+          "h": 760
+        },
+        {
+          "src": "assets/img/logo.png",
+          "ok": true,
+          "w": 220,
+          "h": 220
+        }
+      ],
+      "brokenImages": [],
+      "bodyFont": "\"DM Sans\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+      "bodyBg": "rgb(255, 248, 236)",
+      "revealHidden": 0
+    }
+  }
+]
