@@ -1,7 +1,7 @@
 {
   "ok": true,
   "failures": 0,
-  "total": 100,
+  "total": 105,
   "results": [
     {
       "name": "320px sem rolagem horizontal",
@@ -31,7 +31,7 @@
     {
       "name": "320px botões com alvo >= 44px",
       "ok": true,
-      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":99,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":288,\"h\":62},{\"cls\":\"btn btn--primary btn--sm\",\"w\":138,\"h\":48}]"
+      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":99,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":288,\"h\":62},{\"cls\":\"btn btn--primary btn--sm\",\"w\":115,\"h\":48}]"
     },
     {
       "name": "360px sem rolagem horizontal",
@@ -61,7 +61,7 @@
     {
       "name": "360px botões com alvo >= 44px",
       "ok": true,
-      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":99,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":328,\"h\":62},{\"cls\":\"btn btn--primary btn--sm\",\"w\":138,\"h\":48}]"
+      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":99,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":328,\"h\":62},{\"cls\":\"btn btn--primary btn--sm\",\"w\":115,\"h\":48}]"
     },
     {
       "name": "390px sem rolagem horizontal",
@@ -91,7 +91,7 @@
     {
       "name": "390px botões com alvo >= 44px",
       "ok": true,
-      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":141,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":350,\"h\":65},{\"cls\":\"btn btn--primary btn--sm\",\"w\":150,\"h\":48}]"
+      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":141,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":350,\"h\":65},{\"cls\":\"btn btn--primary btn--sm\",\"w\":141,\"h\":48}]"
     },
     {
       "name": "414px sem rolagem horizontal",
@@ -121,7 +121,7 @@
     {
       "name": "414px botões com alvo >= 44px",
       "ok": true,
-      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":141,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":374,\"h\":65},{\"cls\":\"btn btn--primary btn--sm\",\"w\":150,\"h\":48}]"
+      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":141,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":374,\"h\":65},{\"cls\":\"btn btn--primary btn--sm\",\"w\":141,\"h\":48}]"
     },
     {
       "name": "480px sem rolagem horizontal",
@@ -151,7 +151,7 @@
     {
       "name": "480px botões com alvo >= 44px",
       "ok": true,
-      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":141,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":440,\"h\":62},{\"cls\":\"btn btn--primary btn--sm\",\"w\":150,\"h\":48}]"
+      "detail": "[{\"cls\":\"btn btn--primary btn--sm header-cta\",\"w\":141,\"h\":44},{\"cls\":\"btn btn--primary btn--xl\",\"w\":440,\"h\":62},{\"cls\":\"btn btn--primary btn--sm\",\"w\":141,\"h\":48}]"
     },
     {
       "name": "768px sem rolagem horizontal",
@@ -359,9 +359,9 @@
       "detail": "[]"
     },
     {
-      "name": "Existem 5 CTAs de checkout",
+      "name": "Existem 6 CTAs de checkout",
       "ok": true,
-      "detail": "5"
+      "detail": "6"
     },
     {
       "name": "Navegação interna posiciona a seção abaixo do header",
@@ -379,9 +379,9 @@
       "detail": "https://pay.kiwify.com.br/gn9k50E"
     },
     {
-      "name": "Config real: os 5 CTAs usam o link configurado",
+      "name": "Config real: os 6 CTAs usam o link configurado",
       "ok": true,
-      "detail": "[\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\"]"
+      "detail": "[\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\",\"https://pay.kiwify.com.br/gn9k50E\"]"
     },
     {
       "name": "Config real: preço exibido é R$ 27,90 em todos os pontos",
@@ -397,6 +397,26 @@
       "name": "Pixel: init + PageView disparados no carregamento",
       "ok": true,
       "detail": "[[\"init\",\"457010072156951\"],[\"track\",\"PageView\"]]"
+    },
+    {
+      "name": "Novo CTA do hero: texto, checkout e abaixo do preço",
+      "ok": true,
+      "detail": "{\"buyText\":\"QUERO MEU KIT COMPLETO\",\"buyHref\":\"https://pay.kiwify.com.br/gn9k50E\",\"buyIsCheckout\":true,\"priceBottom\":821.109375,\"buyTop\":832.109375,\"buyBottom\":896.109375,\"buyHeight\":64,\"heroGuaranteeTop\":907.109375,\"offerGuaranteeBelowBtn\":true,\"finalGuaranteeBelowBtn\":true,\"guaranteeLines\":[\"🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.\",\"🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.\",\"🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.\"],\"guaranteeHeading\":\"Garantia incondicional de 7 dias\",\"guaranteeText\":\"Você tem 7 dias de garantia incondicional. Comprou, abriu, achou que não serve pra você? É só pedir reembolso dentro de 7 dias que devolvemos 100% do valor, sem perguntas.\",\"guaranteeBeforeFaq\":true,\"innerHeight\":900}"
+    },
+    {
+      "name": "Novo CTA do hero: grande e visível na primeira dobra (1280x900)",
+      "ok": true,
+      "detail": "{\"h\":64,\"bottom\":896.109375,\"vh\":900}"
+    },
+    {
+      "name": "Garantia: linha abaixo dos botões de compra (hero, oferta, CTA final)",
+      "ok": true,
+      "detail": "[\"🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.\",\"🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.\",\"🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.\"]"
+    },
+    {
+      "name": "Garantia: seção curta antes do FAQ com o texto exato",
+      "ok": true,
+      "detail": "{\"before\":true,\"heading\":\"Garantia incondicional de 7 dias\",\"text\":\"Você tem 7 dias de garantia incondicional. Comprou, abriu, achou que não serve pra você? É só pedir reembolso dentro de 7 dias que devolvemos 100% do valor, sem perguntas.\"}"
     },
     {
       "name": "Preview: código base presente e PageView disparado",
@@ -441,7 +461,7 @@
     {
       "name": "Placeholder: CTAs apontam para #oferta",
       "ok": true,
-      "detail": "[\"#oferta\",\"#oferta\",\"#oferta\",\"#oferta\",\"#oferta\"]"
+      "detail": "[\"#oferta\",\"#oferta\",\"#oferta\",\"#oferta\",\"#oferta\",\"#oferta\"]"
     },
     {
       "name": "Placeholder: clique exibe aviso e não navega",
@@ -456,7 +476,7 @@
     {
       "name": "Configurado: todos os CTAs usam a URL do config",
       "ok": true,
-      "detail": "[{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null}]"
+      "detail": "[{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null},{\"href\":\"https://checkout.example.test/kiwify\",\"target\":null}]"
     },
     {
       "name": "Configurado: mesma aba por padrão",
@@ -464,7 +484,7 @@
       "detail": ""
     },
     {
-      "name": "Configurado: clique no CTA abre o checkout",
+      "name": "Configurado: clique no novo CTA do hero abre o checkout",
       "ok": true,
       "detail": "https://checkout.example.test/kiwify"
     },
@@ -474,29 +494,34 @@
       "detail": "[\"track\",\"InitiateCheckout\",{\"content_name\":\"Saindo do Vermelho com o Zeca\",\"content_category\":\"Kit digital\",\"content_type\":\"product\",\"value\":27.9,\"currency\":\"BRL\"}]"
     },
     {
-      "name": "Mobile CTA oculto no topo",
+      "name": "Mobile CTA sempre visível já no topo",
       "ok": true,
-      "detail": "{\"cls\":false,\"hidden\":\"true\",\"vis\":\"hidden\",\"tab\":\"-1\"}"
+      "detail": "{\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"1\",\"text\":\"Kit completo por R$ 27,90 QUERO O MEU\",\"btnText\":\"QUERO O MEU\",\"href\":\"https://pay.kiwify.com.br/gn9k50E\",\"isCheckout\":true,\"top\":766,\"bottom\":834,\"left\":12,\"right\":378,\"vw\":390,\"vh\":844}"
     },
     {
-      "name": "Mobile CTA aparece ao rolar pelo conteúdo",
+      "name": "Mobile CTA: texto de preço e botão corretos",
       "ok": true,
-      "detail": "{\"cls\":true,\"hidden\":\"false\",\"vis\":\"visible\",\"tab\":\"0\"}"
+      "detail": "{\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"1\",\"text\":\"Kit completo por R$ 27,90 QUERO O MEU\",\"btnText\":\"QUERO O MEU\",\"href\":\"https://pay.kiwify.com.br/gn9k50E\",\"isCheckout\":true,\"top\":766,\"bottom\":834,\"left\":12,\"right\":378,\"vw\":390,\"vh\":844}"
     },
     {
-      "name": "Mobile CTA some na seção de oferta",
+      "name": "Mobile CTA sempre visível durante a rolagem (#kit)",
       "ok": true,
-      "detail": "{\"cls\":false,\"hidden\":\"true\",\"vis\":\"hidden\",\"tab\":\"-1\"}"
+      "detail": "{\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"1\",\"text\":\"Kit completo por R$ 27,90 QUERO O MEU\",\"btnText\":\"QUERO O MEU\",\"href\":\"https://pay.kiwify.com.br/gn9k50E\",\"isCheckout\":true,\"top\":766,\"bottom\":834,\"left\":12,\"right\":378,\"vw\":390,\"vh\":844}"
     },
     {
-      "name": "Mobile CTA some no CTA final",
+      "name": "Mobile CTA sempre visível durante a rolagem (#oferta)",
       "ok": true,
-      "detail": "{\"cls\":false,\"hidden\":\"true\",\"vis\":\"hidden\",\"tab\":\"-1\"}"
+      "detail": "{\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"1\",\"text\":\"Kit completo por R$ 27,90 QUERO O MEU\",\"btnText\":\"QUERO O MEU\",\"href\":\"https://pay.kiwify.com.br/gn9k50E\",\"isCheckout\":true,\"top\":766,\"bottom\":834,\"left\":12,\"right\":378,\"vw\":390,\"vh\":844}"
     },
     {
-      "name": "Mobile CTA reaparece ao voltar ao conteúdo",
+      "name": "Mobile CTA sempre visível durante a rolagem (.final-cta)",
       "ok": true,
-      "detail": "{\"cls\":true,\"hidden\":\"false\",\"vis\":\"visible\",\"tab\":\"0\"}"
+      "detail": "{\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"1\",\"text\":\"Kit completo por R$ 27,90 QUERO O MEU\",\"btnText\":\"QUERO O MEU\",\"href\":\"https://pay.kiwify.com.br/gn9k50E\",\"isCheckout\":true,\"top\":766,\"bottom\":834,\"left\":12,\"right\":378,\"vw\":390,\"vh\":844}"
+    },
+    {
+      "name": "Mobile CTA sempre visível durante a rolagem (.site-footer)",
+      "ok": true,
+      "detail": "{\"display\":\"flex\",\"visibility\":\"visible\",\"opacity\":\"1\",\"text\":\"Kit completo por R$ 27,90 QUERO O MEU\",\"btnText\":\"QUERO O MEU\",\"href\":\"https://pay.kiwify.com.br/gn9k50E\",\"isCheckout\":true,\"top\":766,\"bottom\":834,\"left\":12,\"right\":378,\"vw\":390,\"vh\":844}"
     },
     {
       "name": "Mobile CTA não aparece no desktop",

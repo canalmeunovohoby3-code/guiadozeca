@@ -208,55 +208,6 @@
     });
   }
 
-  /* ---------- CTA fixo no celular ---------- */
-  function setupMobileCta() {
-    var bar = document.getElementById('mobileCta');
-    var hero = document.getElementById('inicio');
-    if (!bar || !hero) return;
-
-    var link = bar.querySelector('a');
-    var hide = { offer: false, final: false, footer: false };
-
-    function update() {
-      var pastHero = window.scrollY > (hero.offsetTop + hero.offsetHeight * 0.58);
-      var narrow = window.innerWidth <= 900;
-      var show = narrow && pastHero && !hide.offer && !hide.final && !hide.footer;
-      bar.classList.toggle('is-visible', show);
-      bar.setAttribute('aria-hidden', show ? 'false' : 'true');
-      if (link) link.setAttribute('tabindex', show ? '0' : '-1');
-    }
-
-    if ('IntersectionObserver' in window) {
-      var footer = document.querySelector('.site-footer');
-      var watched = [
-        { el: document.getElementById('oferta'), key: 'offer' },
-        { el: document.querySelector('.final-cta'), key: 'final' },
-        { el: footer, key: 'footer' }
-      ].filter(function (w) { return w.el; });
-
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          for (var i = 0; i < watched.length; i++) {
-            if (watched[i].el === entry.target) hide[watched[i].key] = entry.isIntersecting;
-          }
-        });
-        update();
-      }, { threshold: 0.06 });
-
-      watched.forEach(function (w) { observer.observe(w.el); });
-    }
-
-    var ticking = false;
-    function requestUpdate() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(function () { update(); ticking = false; });
-    }
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
-    update();
-  }
-
   /* ---------- Inicialização ---------- */
   function init() {
     applyPrice();
@@ -266,7 +217,6 @@
     setupVisitCounter();
     setupReveal();
     setupFaq();
-    setupMobileCta();
   }
 
   if (document.readyState === 'loading') {

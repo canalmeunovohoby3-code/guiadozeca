@@ -907,16 +907,13 @@ h2 {
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 9px 10px 9px 16px; border-radius: 18px;
-    background: rgba(255, 253, 248, 0.96); border: 1px solid var(--line);
+    background: rgba(255, 253, 248, 0.97); border: 1px solid var(--line);
     box-shadow: 0 14px 36px rgba(20, 33, 61, 0.22);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(18px);
-    transition: opacity 0.25s ease, transform 0.25s var(--ease), visibility 0.25s ease;
   }
-  .mobile-cta.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
-  .mobile-cta-price { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
-  .mobile-cta-price small { font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-  .mobile-cta-price strong { margin-top: 2px; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 21px; letter-spacing: -0.02em; color: var(--navy); white-space: nowrap; }
+  .mobile-cta-price { display: flex; align-items: center; min-width: 0; line-height: 1.2; }
+  .mobile-cta-price span { font-size: 12.5px; font-weight: 700; letter-spacing: -0.005em; color: var(--navy-2); white-space: nowrap; }
+  .mobile-cta-price strong { margin-left: 2px; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 15px; letter-spacing: -0.01em; color: var(--navy); white-space: nowrap; }
   .mobile-cta .btn { flex-shrink: 0; min-height: 48px; padding: 12px 18px; font-size: 11px; letter-spacing: 0.05em; }
   .mobile-cta .btn svg { width: 15px; height: 15px; }
   body { padding-bottom: 84px; }
@@ -938,9 +935,46 @@ h2 {
   .mc-cover { left: 16px; width: 116px; }
   .mc-page { right: 14px; width: 126px; }
   .how-bubble { max-width: 150px; }
-  .mobile-cta { left: 8px; right: 8px; padding-left: 13px; }
-  .mobile-cta .btn { padding: 11px 14px; font-size: 10.5px; }
-  .mobile-cta-price strong { font-size: 19px; }
+  .mobile-cta { left: 8px; right: 8px; padding-left: 13px; gap: 8px; }
+  .mobile-cta-price span { font-size: 11.5px; }
+  .mobile-cta-price strong { font-size: 14px; }
+  .mobile-cta .btn { padding: 10px 12px; font-size: 9.8px; gap: 5px; }
+  .mobile-cta .btn svg { width: 13px; height: 13px; }
+}
+
+/* ---------- CTA extra do hero + linha de garantia ---------- */
+.hero-offer { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; margin-top: 22px; }
+.hero-price { display: flex; align-items: center; gap: 8px; font-size: 15.5px; line-height: 1.35; font-weight: 600; color: var(--navy-2); }
+.hero-price svg { flex-shrink: 0; width: 18px; height: 18px; fill: none; stroke: var(--olive); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.hero-price strong { color: var(--navy); font-weight: 800; }
+.hero-buy { width: 100%; max-width: 570px; }
+.guarantee-line { margin: 0; font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--navy-2); letter-spacing: -0.003em; }
+.hero-guarantee { max-width: 570px; }
+.hero-trust { margin-top: 16px; }
+.offer-guarantee { margin: -2px 0 12px; max-width: 620px; color: rgba(255, 248, 236, 0.82); }
+.final-cta-action .final-guarantee { max-width: 360px; font-size: 13px; line-height: 1.42; text-align: center; color: rgba(20, 33, 61, 0.82); }
+
+/* ---------- Seção curta de garantia (antes do FAQ) ---------- */
+.guarantee { position: relative; background: var(--cream); padding: 0 0 clamp(46px, 5.5vw, 74px); margin-top: clamp(-52px, -4.2vw, -28px); }
+.guarantee-card { display: flex; align-items: center; gap: 22px; background: var(--olive-soft); border: 1px solid rgba(107, 124, 63, 0.24); border-radius: 26px; padding: 24px 30px; }
+.guarantee-icon { flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%; background: var(--olive); color: var(--cream); display: flex; align-items: center; justify-content: center; }
+.guarantee-icon svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.guarantee-copy { min-width: 0; }
+.guarantee-copy h2 { margin: 0 0 6px; font-size: clamp(1.3rem, 1.5vw + 0.7rem, 1.7rem); line-height: 1.14; letter-spacing: -0.02em; color: var(--navy); }
+.guarantee-copy p { margin: 0; max-width: 940px; font-size: 16px; line-height: 1.58; font-weight: 500; color: var(--navy-2); }
+
+@media (max-width: 680px) {
+  .hero-offer { margin-top: 20px; gap: 10px; }
+  .hero-price { font-size: 14.5px; }
+  .hero-guarantee { font-size: 13.5px; }
+  .hero-trust { margin-top: 14px; }
+  .offer-guarantee { font-size: 13px; margin-bottom: 11px; }
+  .final-cta-action .final-guarantee { max-width: none; text-align: left; }
+  .guarantee-card { flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px 20px; border-radius: 22px; }
+  .guarantee-icon { width: 52px; height: 52px; }
+  .guarantee-icon svg { width: 26px; height: 26px; }
+  .guarantee-copy h2 { font-size: 1.32rem; }
+  .guarantee-copy p { font-size: 15px; line-height: 1.56; }
 }
 
 /* ---------- Acessibilidade: menos movimento ---------- */

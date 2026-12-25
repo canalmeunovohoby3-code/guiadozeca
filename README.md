@@ -82,6 +82,16 @@ Todos usam o mesmo `CHECKOUT_URL`. Não há formulário, cadastro, login ou etap
 
 ---
 
+## 2.3 CTAs de compra, barra mobile e garantia
+
+- **Novo CTA no hero:** abaixo de “Kit completo por R$ 27,90” há o botão grande **“QUERO MEU KIT COMPLETO”** (`data-checkout`), com a linha de garantia logo abaixo. O CTA original do hero foi mantido.
+- **Barra fixa no celular:** em telas até 900 px, a barra inferior fica **sempre visível durante a rolagem**, com “Kit completo por R$ 27,90” e o botão **“QUERO O MEU”** (`data-checkout`). O texto de segurança/garantia não foi adicionado à barra para mantê-la compacta.
+- **Garantia:** a linha “🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.” aparece abaixo dos botões do hero, da oferta e do CTA final. Antes do FAQ foi incluída a seção curta `#garantia` com o texto completo de garantia incondicional de 7 dias.
+- **Pixel:** os novos botões também usam `data-checkout`; portanto, todos os 6 CTAs disparam `InitiateCheckout` no clique, além do `PageView` no carregamento.
+- **Placeholder:** com o checkout em placeholder, os novos botões seguem o mesmo comportamento dos demais (aviso, sem navegar e sem InitiateCheckout).
+
+---
+
 ## 3. Estrutura de arquivos
 
 ```
@@ -156,14 +166,14 @@ Scripts em `qa/` (usam o Chrome instalado e `playwright-core`). No projeto origi
 
 ```powershell
 npm install
-node qa/interaction-test.mjs   # 100 verificações automatizadas
+node qa/interaction-test.mjs   # 105 verificações automatizadas
 node qa/capture.mjs            # screenshots e relatório visual (desktop, laptop, tablet, mobile, 320px)
 node qa/sections.mjs           # capturas por seção em desktop e mobile
 ```
 
 Resultados da última execução:
 
-- **100/100 testes aprovados** (`qa/interaction-report.json`):
+- **105/105 testes aprovados** (`qa/interaction-report.json`):
   - Config real: `CHECKOUT_URL` é uma URL https da Kiwify, os 5 CTAs usam esse link e o preço aparece como R$ 27,90 em todos os pontos.
   - Pixel: código base no `<head>` com o ID 457010072156951, `init` + `PageView` no carregamento (na página e na prévia), `InitiateCheckout` no clique do CTA (com valor 27.9 e moeda BRL) e nenhum disparo quando o checkout está em placeholder. Nos testes, o `fbq` é substituído por um stub para não enviar eventos reais à Meta.
   - GoatCounter: script exato no `<head>`, contador visível no rodapé com o número retornado pelo endpoint simulado (`1.234 visitas`, ícone de olho), singular “1 visita” e oculto em resposta inválida, campo ausente ou HTTP 403. Nos testes, o `count.js` e o endpoint são simulados para não gerar visitas reais.

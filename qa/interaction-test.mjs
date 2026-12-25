@@ -82,7 +82,7 @@ console.log('\n[2] FAQ, links internos e navegação');
     checkoutCount: document.querySelectorAll('[data-checkout]').length
   }));
   check('Todos os links internos têm destino', anchors.internal.every(a => a.target), JSON.stringify(anchors.internal.filter(a => !a.target)));
-  check('Existem 5 CTAs de checkout', anchors.checkoutCount === 5, anchors.checkoutCount);
+  check('Existem 6 CTAs de checkout', anchors.checkoutCount === 6, anchors.checkoutCount);
   // navegação suave
   await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(200);
   await page.locator('.nav a[href="#kit"]').click(); await page.waitForTimeout(1500);
@@ -99,12 +99,42 @@ console.log('\n[2b] Configuração real do checkout (js/config.js)');
   await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(300);
   const cfg = await page.evaluate(() => ({ url: window.LP_CONFIG && window.LP_CONFIG.CHECKOUT_URL, price: window.LP_CONFIG && window.LP_CONFIG.PRICE_LABEL, hrefs: Array.from(document.querySelectorAll('[data-checkout]')).map(a => a.getAttribute('href')), prices: Array.from(document.querySelectorAll('[data-price]')).map(el => el.textContent.trim()), fbqEvents: window.__fbqEvents || [], headHasPixel: document.head.innerHTML.indexOf("fbq('init', '457010072156951')") !== -1, headHasNoscript: document.head.innerHTML.indexOf('facebook.com/tr?id=457010072156951&ev=PageView&noscript=1') !== -1 }));
   check('Config real: CHECKOUT_URL é uma URL https da Kiwify', /^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9_-]+$/.test(String(cfg.url || '')), cfg.url);
-  check('Config real: os 5 CTAs usam o link configurado', cfg.hrefs.length === 5 && cfg.hrefs.every(h => h === cfg.url), JSON.stringify(cfg.hrefs));
+  check('Config real: os 6 CTAs usam o link configurado', cfg.hrefs.length === 6 && cfg.hrefs.every(h => h === cfg.url), JSON.stringify(cfg.hrefs));
   check('Config real: preço exibido é R$ 27,90 em todos os pontos', cfg.price === 'R$ 27,90' && cfg.prices.length >= 4 && cfg.prices.every(p => p === 'R$ 27,90'), JSON.stringify(cfg.prices));
   const pv = cfg.fbqEvents.find(e => e[0] === 'track' && e[1] === 'PageView');
   const init = cfg.fbqEvents.find(e => e[0] === 'init' && e[1] === '457010072156951');
   check('Pixel: código base no <head> com ID 457010072156951', cfg.headHasPixel && cfg.headHasNoscript, JSON.stringify({ headHasPixel: cfg.headHasPixel, headHasNoscript: cfg.headHasNoscript }));
   check('Pixel: init + PageView disparados no carregamento', !!init && !!pv, JSON.stringify(cfg.fbqEvents));
+
+  const extra = await page.evaluate(() => {
+    const q = s => document.querySelector(s);
+    const r = el => el.getBoundingClientRect();
+    const hb = q('.hero-buy'), hp = q('.hero-price'), hg = q('.hero-guarantee');
+    const ob = q('.offer-btn'), og = q('.offer-guarantee'), fb = q('.final-cta-action .btn'), fg = q('.final-guarantee');
+    const gs = q('#garantia'), faq = q('#duvidas');
+    return {
+      buyText: hb ? hb.textContent.trim().replace(/\s+/g, ' ') : null,
+      buyHref: hb ? hb.getAttribute('href') : null,
+      buyIsCheckout: hb ? hb.hasAttribute('data-checkout') : false,
+      priceBottom: hp ? r(hp).bottom : null,
+      buyTop: hb ? r(hb).top : null,
+      buyBottom: hb ? r(hb).bottom : null,
+      buyHeight: hb ? r(hb).height : null,
+      heroGuaranteeTop: hg ? r(hg).top : null,
+      offerGuaranteeBelowBtn: !!(ob && og && r(og).top >= r(ob).bottom),
+      finalGuaranteeBelowBtn: !!(fb && fg && r(fg).top >= r(fb).bottom),
+      guaranteeLines: Array.from(document.querySelectorAll('.guarantee-line')).map(e => e.textContent.trim()),
+      guaranteeHeading: gs && gs.querySelector('h2') ? gs.querySelector('h2').textContent.trim() : null,
+      guaranteeText: gs && gs.querySelector('p') ? gs.querySelector('p').textContent.trim() : null,
+      guaranteeBeforeFaq: !!(gs && faq && (gs.compareDocumentPosition(faq) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      innerHeight: window.innerHeight
+    };
+  });
+  const gLine = '🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.';
+  check('Novo CTA do hero: texto, checkout e abaixo do preço', extra.buyText === 'QUERO MEU KIT COMPLETO' && extra.buyHref === cfg.url && extra.buyIsCheckout && extra.buyTop >= extra.priceBottom && (extra.buyTop - extra.priceBottom) < 60, JSON.stringify(extra));
+  check('Novo CTA do hero: grande e visível na primeira dobra (1280x900)', extra.buyHeight >= 56 && extra.buyBottom <= extra.innerHeight, JSON.stringify({ h: extra.buyHeight, bottom: extra.buyBottom, vh: extra.innerHeight }));
+  check('Garantia: linha abaixo dos botões de compra (hero, oferta, CTA final)', extra.heroGuaranteeTop >= extra.buyBottom && extra.offerGuaranteeBelowBtn && extra.finalGuaranteeBelowBtn && extra.guaranteeLines.length === 3 && extra.guaranteeLines.every(t => t === gLine), JSON.stringify(extra.guaranteeLines));
+  check('Garantia: seção curta antes do FAQ com o texto exato', extra.guaranteeBeforeFaq && extra.guaranteeHeading === 'Garantia incondicional de 7 dias' && extra.guaranteeText === 'Você tem 7 dias de garantia incondicional. Comprou, abriu, achou que não serve pra você? É só pedir reembolso dentro de 7 dias que devolvemos 100% do valor, sem perguntas.', JSON.stringify({ before: extra.guaranteeBeforeFaq, heading: extra.guaranteeHeading, text: extra.guaranteeText }));
   await page.close();
   }
 
@@ -225,10 +255,10 @@ console.log('\n[4] Checkout configurado (URL de teste interceptada)');
   const links = await page.evaluate(() => Array.from(document.querySelectorAll('[data-checkout]')).map(a => ({ href: a.getAttribute('href'), target: a.getAttribute('target') })));
   check('Configurado: todos os CTAs usam a URL do config', links.every(l => l.href === 'https://checkout.example.test/kiwify'), JSON.stringify(links));
   check('Configurado: mesma aba por padrão', links.every(l => l.target === null));
-  await page.locator('.header-cta').click();
+  await page.locator('.hero-buy').click();
   await page.waitForLoadState('domcontentloaded').catch(() => {});
   await page.waitForTimeout(400);
-  check('Configurado: clique no CTA abre o checkout', page.url() === 'https://checkout.example.test/kiwify', page.url());
+  check('Configurado: clique no novo CTA do hero abre o checkout', page.url() === 'https://checkout.example.test/kiwify', page.url());
   const ic = fbqLog.find(e => e[0] === 'track' && e[1] === 'InitiateCheckout');
   check('Pixel: InitiateCheckout disparado no clique do CTA', !!ic && ic[2] && ic[2].value === 27.9 && ic[2].currency === 'BRL' && ic[2].content_name === 'Saindo do Vermelho com o Zeca', JSON.stringify(ic || fbqLog));
   await page.close();
@@ -239,21 +269,30 @@ console.log('\n[5] CTA fixo no celular');
 {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(500);
-  const state = async () => page.evaluate(() => { const b = document.getElementById('mobileCta'); const cs = getComputedStyle(b); return { cls: b.classList.contains('is-visible'), hidden: b.getAttribute('aria-hidden'), vis: cs.visibility, tab: b.querySelector('a').getAttribute('tabindex') }; });
+  const state = async () => page.evaluate(() => {
+    const b = document.getElementById('mobileCta');
+    const cs = getComputedStyle(b);
+    const btn = b.querySelector('a');
+    const rect = b.getBoundingClientRect();
+    return {
+      display: cs.display, visibility: cs.visibility, opacity: cs.opacity,
+      text: b.textContent.trim().replace(/\s+/g, ' '),
+      btnText: btn.textContent.trim().replace(/\s+/g, ' '),
+      href: btn.getAttribute('href'), isCheckout: btn.hasAttribute('data-checkout'),
+      top: Math.round(rect.top), bottom: Math.round(rect.bottom), left: Math.round(rect.left), right: Math.round(rect.right),
+      vw: window.innerWidth, vh: window.innerHeight
+    };
+  });
   let s = await state();
-  check('Mobile CTA oculto no topo', !s.cls && s.hidden === 'true' && s.vis === 'hidden', JSON.stringify(s));
-  await page.evaluate(() => { const el = document.getElementById('kit'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY + 240); }); await page.waitForTimeout(550);
-  s = await state();
-  check('Mobile CTA aparece ao rolar pelo conteúdo', s.cls && s.hidden === 'false' && s.vis === 'visible' && s.tab === '0', JSON.stringify(s));
-  await page.evaluate(() => { const el = document.getElementById('oferta'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 60); }); await page.waitForTimeout(750);
-  s = await state();
-  check('Mobile CTA some na seção de oferta', !s.cls && s.hidden === 'true', JSON.stringify(s));
-  await page.evaluate(() => { const el = document.querySelector('.final-cta'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 200); }); await page.waitForTimeout(750);
-  s = await state();
-  check('Mobile CTA some no CTA final', !s.cls && s.hidden === 'true', JSON.stringify(s));
-  await page.evaluate(() => { const el = document.getElementById('problema'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY + 120); }); await page.waitForTimeout(650);
-  s = await state();
-  check('Mobile CTA reaparece ao voltar ao conteúdo', s.cls && s.hidden === 'false', JSON.stringify(s));
+  check('Mobile CTA sempre visível já no topo', s.display === 'flex' && s.visibility === 'visible' && s.opacity === '1' && s.left >= 0 && s.right <= s.vw && s.bottom <= s.vh && s.top > s.vh - 140, JSON.stringify(s));
+  check('Mobile CTA: texto de preço e botão corretos', s.text === 'Kit completo por R$ 27,90 QUERO O MEU' && s.btnText === 'QUERO O MEU' && s.href === 'https://pay.kiwify.com.br/gn9k50E' && s.isCheckout, JSON.stringify(s));
+  const spots = [['#kit', 240], ['#oferta', 0], ['.final-cta', -160], ['.site-footer', 0]];
+  for (const [sel, off] of spots) {
+    await page.evaluate(([sel, off]) => { const el = document.querySelector(sel); window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY + off)); }, [sel, off]);
+    await page.waitForTimeout(350);
+    s = await state();
+    check('Mobile CTA sempre visível durante a rolagem (' + sel + ')', s.display === 'flex' && s.visibility === 'visible' && s.opacity === '1' && s.left >= 0 && s.right <= s.vw && s.bottom <= s.vh && s.top > s.vh - 140, JSON.stringify(s));
+  }
   await page.close();
 }
 {

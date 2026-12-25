@@ -106,11 +106,19 @@
             </a>
           </div>
 
-          <ul class="hero-trust reveal" style="--delay:.26s" aria-label="Informações da oferta">
-            <li>
+          <div class="hero-offer reveal" style="--delay:.24s">
+            <div class="hero-price">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
-              Kit completo por <strong data-price>R$ 27,90</strong>
-            </li>
+              <span>Kit completo por <strong data-price>R$ 27,90</strong></span>
+            </div>
+            <a class="btn btn--primary btn--xl hero-buy" href="#oferta" data-checkout>
+              QUERO MEU KIT COMPLETO
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <p class="guarantee-line hero-guarantee">🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.</p>
+          </div>
+
+          <ul class="hero-trust reveal" style="--delay:.3s" aria-label="Informações da oferta">
             <li>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
               Compra segura via Kiwify
@@ -422,6 +430,8 @@
               </a>
             </div>
 
+            <p class="guarantee-line offer-guarantee">🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.</p>
+
             <p class="offer-secure">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
               A compra é finalizada com segurança no checkout da Kiwify.
@@ -437,6 +447,21 @@
               <span><strong>Bônus incluído</strong><small>Antes de parcelar</small></span>
             </div>
             <img class="offer-zeca" src="assets/zeca/zeca-positivo.png" alt="" width="340" height="760" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GARANTIA ================= -->
+    <section class="section guarantee" id="garantia" aria-labelledby="garantia-title">
+      <div class="container">
+        <div class="guarantee-card reveal">
+          <span class="guarantee-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <div class="guarantee-copy">
+            <h2 id="garantia-title">Garantia incondicional de 7 dias</h2>
+            <p>Você tem 7 dias de garantia incondicional. Comprou, abriu, achou que não serve pra você? É só pedir reembolso dentro de 7 dias que devolvemos 100% do valor, sem perguntas.</p>
           </div>
         </div>
       </div>
@@ -587,10 +612,12 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <span class="final-cta-note">Kit completo por <strong data-price>R$ 27,90</strong> · compra segura via Kiwify</span>
+            <p class="guarantee-line final-guarantee">🛡️ Garantia de 7 dias: se não for pra você, devolvemos seu dinheiro.</p>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- ================= FOOTER ================= -->
@@ -627,13 +654,12 @@
   </footer>
 
   <!-- CTA fixo no celular -->
-  <div class="mobile-cta" id="mobileCta" aria-hidden="true">
+  <div class="mobile-cta" id="mobileCta">
     <div class="mobile-cta-price">
-      <small>Kit completo</small>
-      <strong data-price>R$ 27,90</strong>
+      <span>Kit completo por <strong data-price>R$ 27,90</strong></span>
     </div>
-    <a class="btn btn--primary btn--sm" href="#oferta" data-checkout tabindex="-1">
-      Quero meu kit
+    <a class="btn btn--primary btn--sm" href="#oferta" data-checkout>
+      QUERO O MEU
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </div>
